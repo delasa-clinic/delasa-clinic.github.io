@@ -1,0 +1,110 @@
+/* =========================================================
+   Del Asa — sections added to the Astra design.
+   Built only from Astra's own tokens and materials:
+   paper grain, cedar & pine, taped prints, cream note cards.
+   ========================================================= */
+
+/* ---------- approach ---------- */
+.approach{background:#f5f0e2 url("assets/paper-grain.png");border-block:1px solid #e3dccb;padding-block:clamp(4.3rem,7vw,7rem)}
+.approach-head{text-align:center;max-width:900px;margin-inline:auto}
+.approach-head .kicker{justify-content:center}
+.approach-head .kicker::after{content:"";width:31px;height:1px;background:currentColor}
+.approach-head h2{font-size:clamp(2.6rem,4vw,4.4rem)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.4rem,3vw,3rem);margin-top:clamp(2.4rem,4vw,3.6rem)}
+.pillar{border-block-start:2px solid #aeb8a1;padding-block-start:22px}
+.pillar-num{font-family:var(--display);font-size:2.6rem;line-height:1;color:var(--cedar)}
+.pillar h3{font-family:var(--display);font-weight:500;font-size:2rem;margin-block:10px 8px}
+html[lang=en] .pillar h3{font-weight:400;letter-spacing:-.02em}
+.pillar p{color:var(--muted);max-width:36ch}
+.promises{list-style:none;padding:0;margin:clamp(2.6rem,4vw,3.6rem) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 2.4rem;
+  border-block-start:1px solid var(--rule);padding-block-start:clamp(1.6rem,3vw,2.4rem)}
+.promises li{display:flex;align-items:center;gap:12px;font-weight:500}
+.promises .icon{flex:none;width:36px;height:36px;padding:8px;border-radius:52% 48% 46% 54%;background:#e5ead9;color:#4f6752}
+.promises li:nth-child(even) .icon{background:#f3e5d6;color:#974d37;border-radius:56% 47% 54% 46%}
+
+/* ---------- minds: the portraits as taped prints ---------- */
+.minds{padding-block:clamp(4.3rem,7vw,7rem)}
+.minds-split{align-items:center}
+.mind-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px) clamp(12px,1.6vw,22px)}
+.mind{position:relative;background:#fff9e9;padding:7px 7px 0;box-shadow:2px 9px 21px #3a39242a;transform:rotate(var(--r,-1.4deg));transition:transform .3s}
+.mind:nth-child(3n+2){--r:1.2deg} .mind:nth-child(4n){--r:-.6deg} .mind:nth-child(5n){--r:1.8deg}
+.mind:hover{transform:rotate(0) translateY(-4px)}
+.mind::before{content:"";position:absolute;z-index:1;width:42px;height:15px;background:#d6bd80a8;top:-5px;inset-inline-start:calc(50% - 21px);transform:rotate(-4deg)}
+.mind img{width:100%;height:auto;aspect-ratio:591/700;object-fit:cover;object-position:top}
+.mind figcaption{font-size:.8rem;color:#425045;text-align:center;padding:6px 2px 7px;line-height:1.4}
+
+/* ---------- gatherings ---------- */
+.gather{padding-block:clamp(4.3rem,7vw,7rem) 0}
+.gather-head{text-align:center}
+.gather-head .kicker{justify-content:center}
+.gather-head .kicker::after{content:"";width:31px;height:1px;background:currentColor}
+.gather-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3vw,2.6rem);max-width:1000px;margin:clamp(2rem,3.4vw,3rem) auto 0}
+.note-card{position:relative;isolation:isolate;padding:clamp(26px,3vw,40px);background:#fbf5e5 url("assets/paper-grain.png");box-shadow:0 10px 24px #3a39241f}
+.note-card::before{content:"";position:absolute;z-index:-1;inset:6px -3px -5px 3px;transform:rotate(-1.2deg);background:#e2d9bf;box-shadow:1px 3px 4px #10201526}
+.note-card:nth-child(2)::before{transform:rotate(1deg)}
+.note-tag{display:inline-flex;align-items:center;gap:8px;color:var(--cedar);font-weight:600;font-size:.92rem}
+.note-tag .icon{width:18px;height:18px}
+.note-card h3{font-family:var(--display);font-weight:500;font-size:2.2rem;line-height:1.2;margin-block:12px 8px}
+html[lang=en] .note-card h3{font-weight:400}
+.note-card p{color:var(--muted)}
+.note-card .text-button{margin-top:10px}
+.course-list{list-style:none;padding:0;margin:14px 0}
+.course-list li{padding:11px 0;border-block-end:1px solid var(--rule);font-weight:500;display:flex;gap:10px;align-items:center}
+.course-list li::before{content:"";width:7px;height:7px;border-radius:50%;background:#4f6752;flex:none}
+
+/* ---------- booking ---------- */
+.book{padding-block:clamp(4.3rem,7vw,7rem) clamp(2rem,3vw,3rem);border-block-start:1px solid var(--rule)}
+.book-split{align-items:start}
+.book-steps{list-style:none;counter-reset:s;padding:0;margin:22px 0 18px;display:grid;gap:12px}
+.book-steps li{counter-increment:s;display:flex;gap:14px;align-items:center;color:var(--ink)}
+.book-steps li::before{content:counter(s,persian);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid #b9c1b2;font-family:var(--display);font-size:1.25rem;color:var(--cedar);background:#fbf8ef}
+html[lang=en] .book-steps li::before{content:counter(s)}
+.book-form{position:relative;display:grid;gap:16px;padding:26px 28px 28px}
+.book-form .visit-tabs{margin-bottom:2px}
+.book-form .visit-tabs label{display:flex;align-items:center;gap:8px;border-radius:24px;min-height:40px;padding:5px 16px;font-size:.92rem;cursor:pointer;border:1px solid #c6cbbd}
+.book-form .visit-tabs label:has(input:checked){color:#fff;background:var(--pine);border-color:var(--pine)}
+.book-form .visit-tabs input{position:absolute;opacity:0;pointer-events:none}
+.book-form .visit-tabs .icon{width:16px;height:16px}
+.book-form .visit-tabs label:has(input:focus-visible){outline:3px solid #b96749;outline-offset:3px}
+.field{display:grid;gap:6px;font-size:.9rem;color:var(--muted);flex:1}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--ink);background:#fbf8ef;border:1px solid #cdd1c2;border-radius:6px;padding:10px 12px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #4f6752;outline-offset:1px;border-color:transparent}
+.field.is-invalid input{border-color:var(--cedar);background:#fbefe9}
+.field-row{display:flex;gap:14px}
+.book-form .button{width:100%;background:var(--cedar);box-shadow:0 2px 0 #6a331c}
+.book-form .button:hover{background:#7f3927}
+.form-done{position:absolute;inset:0;border-radius:9px;background:#f3f4ea;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:30px}
+.form-done[hidden]{display:none}
+.form-done img{width:64px}
+.form-done h3{font-family:var(--display);font-weight:500;font-size:2rem;line-height:1.25;max-width:20ch}
+.crisis{display:flex;gap:10px;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:.9rem;margin-top:clamp(2rem,3vw,3rem)}
+.crisis .icon{width:18px;height:18px;color:var(--cedar);flex:none}
+
+/* ---------- join ---------- */
+.join{background:var(--pine) url("assets/paper-grain.png");color:#fcf5e1}
+.join-in{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;padding-block:clamp(3.4rem,5vw,5rem)}
+.join .kicker{color:#e7c491}
+.join h2{font-size:clamp(2.4rem,3.6vw,3.8rem);color:#fcf5e1}
+.join h2 em{color:#e7c491}
+.join .body-copy{color:#d4d8c8}
+.join .button{background:#e7c491;color:var(--pine);box-shadow:0 2px 0 #b8935c}
+.join .button:hover{background:#f0d3a6}
+
+/* ---------- responsive ---------- */
+@media(max-width:1000px){
+  .mind-wall{grid-template-columns:repeat(4,1fr)}
+  .promises{grid-template-columns:1fr 1fr}
+}
+@media(max-width:780px){
+  .pillars,.gather-grid{grid-template-columns:1fr}
+  .promises{grid-template-columns:1fr}
+  .mind-wall{grid-template-columns:repeat(2,1fr)}
+  .field-row{flex-direction:column}
+  .crisis{align-items:flex-start;text-align:start}
+}
+/* front sheet of the note cards (same layering as Astra's letter card) */
+.note-card::after{content:"";position:absolute;z-index:-1;inset:0;background:#fbf5e5 url("assets/paper-grain.png")}
+/* never let a long option or field widen the layout on phones */
+.book-split>*,.minds-split>*{min-width:0}
+.field input,.field select,.field textarea{width:100%;min-width:0;max-width:100%}
