@@ -1,470 +1,94 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl" data-lang="fa">
+<!doctype html>
+<html lang="fa" dir="rtl" data-light="day">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دل‌آسا | کلینیک روانشناسی و روان‌درمانی — Del Asa Psychology Clinic</title>
-<meta name="description" content="دل‌آسا؛ جایی برای شنیده شدن، فهمیده شدن و دوباره ساختن خود. Del Asa — a place to be heard, understood, and to rebuild yourself. In-person & online therapy.">
-<meta name="theme-color" content="#F8F1E6">
-<link rel="icon" href="assets/img/logo-mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&family=Noto+Nastaliq+Urdu:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
-</head>
-<body>
-
-<!-- plaster texture, like the clinic walls -->
-<svg class="grain" aria-hidden="true"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .27  0 0 0 0 .2  0 0 0 .5 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
-
-<!-- ============ NAV ============ -->
-<header class="nav" id="nav">
-  <a href="#top" class="nav__brand" aria-label="Del Asa">
-    <img src="assets/img/logo-mark.png" alt="" width="34" height="40">
-    <span class="fa">دل‌آسا</span><span class="en">Del Asa</span>
-  </a>
-  <nav class="nav__links" id="navLinks">
-    <a href="#for-you"><span class="fa">برای چه کسی</span><span class="en">Who it's for</span></a>
-    <a href="#approach"><span class="fa">رویکرد ما</span><span class="en">Our approach</span></a>
-    <a href="#space"><span class="fa">فضای دل‌آسا</span><span class="en">The space</span></a>
-    <a href="#sara"><span class="fa">سارا</span><span class="en">Sara</span></a>
-    <a href="#gatherings"><span class="fa">پادکست و دوره‌ها</span><span class="en">Podcast & courses</span></a>
-  </nav>
-  <div class="nav__end">
-    <button class="lang" id="langToggle" aria-label="Switch language"><span class="fa">EN</span><span class="en">فا</span></button>
-    <a href="#book" class="btn btn--small"><span class="fa">رزرو جلسه</span><span class="en">Book a session</span></a>
-    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
-  </div>
-</header>
-
-<main id="top">
-
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="hero__text">
-    <p class="eyebrow reveal"><span class="fa">کلینیک روانشناسی و روان‌درمانی</span><span class="en">Psychology & Psychotherapy Clinic</span></p>
-    <h1 class="hero__title reveal">
-      <span class="fa">از خودت<br>دور نشو…</span>
-      <span class="en">Don't drift<br><em>away from yourself…</em></span>
-    </h1>
-    <p class="hero__sub reveal">
-      <span class="fa">جایی برای بازگشت به خویشتن. جایی برای شنیده شدن، فهمیده شدن و دوباره ساختن خود.</span>
-      <span class="en">A place to return to yourself. A place to be heard, to be understood, and to gently rebuild.</span>
-    </p>
-    <div class="hero__cta reveal">
-      <a href="#book" class="btn"><span class="fa">اولین گفت‌وگو را شروع کنید</span><span class="en">Begin a first conversation</span></a>
-      <a href="#breathe" class="link-soft"><span class="fa">یا اول، یک نفس با ما بکشید ↓</span><span class="en">or first, take one breath with us ↓</span></a>
-    </div>
-    <ul class="hero__meta reveal">
-      <li><span class="dot"></span><span class="fa">حضوری در تهران</span><span class="en">In person, Tehran</span></li>
-      <li><span class="dot"></span><span class="fa">آنلاین، از هر جای دنیا</span><span class="en">Online, from anywhere</span></li>
-      <li><span class="dot"></span><span class="fa">فارسی · English</span><span class="en">فارسی · English</span></li>
-    </ul>
-  </div>
-
-  <div class="hero__arch reveal">
-    <div class="arch arch--hero">
-      <img src="assets/img/reception-1.webp" alt="Del Asa reception, warm arched corridor" class="arch__img">
-    </div>
-    <!-- the glowing LED line from the clinic walls, drawing itself -->
-    <svg class="glowline" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M8 520 V200 A192 192 0 0 1 392 200 V520" />
-    </svg>
-    <img src="assets/img/logo-mark.png" class="hero__seal" alt="">
-  </div>
-  <div class="wallband" aria-hidden="true"></div>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دل‌آسا | Del Asa Psychology Clinic</title>
+<meta name="description" content="کلینیک روانشناسی و روان‌درمانی دل‌آسا در پاسداران تهران. Explore Del Asa’s therapy rooms, sessions and podcast.">
+<meta name="theme-color" content="#f7eeda">
+<script>try { if (localStorage.getItem('delasa-room-light') === 'dusk') document.documentElement.dataset.light = 'dusk'; } catch {}</script><link rel="icon" href="assets/logo-mark.webp">
+<link rel="preload" href="assets/markazi-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=2"><script defer src="site.js?v=2"></script>
+</head><body><svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.5 10c0 5.2-7.5 11.6-7.5 11.6S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8m0 1C6.5 14 3.2 10.1 3.1 5.8c5.1-.2 9.2 2.4 8.9 8.2Zm0-2.6c-.2-4.9 3.7-8.5 9.3-8.5-.1 5.2-3.1 8.8-9.3 8.5Z"/></symbol><symbol id="i-chair" viewBox="0 0 24 24"><path d="M5.5 13.5V8a3.5 3.5 0 0 1 3.5-3.5h6A3.5 3.5 0 0 1 18.5 8v5.5M4 19h16M6 19l-.7 2.2m12.7-2.2.7 2.2"/><path d="M5.7 13h12.6v-2a1.8 1.8 0 0 1 3.6 0v5.2A2.8 2.8 0 0 1 19 19H5a2.8 2.8 0 0 1-2.9-2.8V11a1.8 1.8 0 0 1 3.6 0Z"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.2 5.8c-2.3-2.4-6.1-1.6-8.2 1.6-2.1-3.2-5.9-4-8.2-1.6-2.5 2.7-1.3 6 .8 8.4 1.7 2 4.2 4.1 7.4 6.4 3.2-2.3 5.7-4.4 7.4-6.4 2.1-2.4 3.3-5.7.8-8.4Z"/></symbol><symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.3" y="12" width="4.3" height="8" rx="1.8"/><rect x="16.4" y="12" width="4.3" height="8" rx="1.8"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 4.6a.8.8 0 0 1 1.2-.7l11 7.4a.85.85 0 0 1 0 1.4l-11 7.4a.8.8 0 0 1-1.2-.7Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6.5 5h4v14h-4zm7 0h4v14h-4z"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 11h18"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-.6 5.8-.4 9 2 3.2-2.4 6-2.6 9-2v14c-3-.6-5.8-.4-9 2-3.2-2.4-6-2.6-9-2Zm9 2v14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l1.6-2.5h6.8L17 8h4v11H3Z"/><circle cx="12" cy="13" r="3"/></symbol><symbol id="i-feather" viewBox="0 0 24 24"><path d="M4 20 17 7m-9 9c-1-3-.5-6 2.5-9 3.5-3.5 7-3.9 10.1-3.8.3 4.2-1.4 8.4-4.2 11.1C13.3 17.4 10.1 17.2 8 16Z"/></symbol><symbol id="i-land" viewBox="0 0 24 24"><path d="M2 19h20M3 15l4.8-6 4.3 5.3 3.3-3.8L21 16"/><circle cx="16.5" cy="5.6" r="2.3"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.3 8.3 0 0 1 9.5 4 8.4 8.4 0 1 0 20 14.5Z"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m10-6v6h-6"/></symbol></svg>
+<a class="skip" href="#main"><span lang="fa">رفتن به محتوا</span><span lang="en">Skip to content</span></a>
+<header><div class="wrap head">
+<a href="#main" class="brand" aria-label="دل‌آسا، خانه" data-label-fa="دل‌آسا، خانه" data-label-en="Del Asa home"><img class="brand-mark" src="assets/logo-mark.webp" alt=""><img class="brand-word" src="assets/logo-word.webp" alt="دل‌آسا · Del Asa"></a>
+<nav class="desk-nav" aria-label="ناوبری اصلی" data-label-fa="ناوبری اصلی" data-label-en="Main navigation"><a href="#care"><span lang="fa">خدمات ما</span><span lang="en">Our care</span></a><a href="#space"><span lang="fa">فضای کلینیک</span><span lang="en">The space</span></a><a href="#sara"><span lang="fa">درباره دل‌آسا</span><span lang="en">Our story</span></a><a href="#podcast"><span lang="fa">پادکست</span><span lang="en">Podcast</span></a></nav>
+<div class="head-actions"><button class="language" id="language" aria-label="Switch to English" data-label-fa="Switch to English" data-label-en="تغییر زبان به فارسی"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span lang="fa">EN</span><span lang="en">فا</span></button>
+<a class="button compact" href="#visit"><span lang="fa">اطلاعات جلسات</span><span lang="en">Session details</span></a>
+<button id="menu-button" class="mobile-menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="فهرست" data-label-fa="فهرست" data-label-en="Menu"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button></div>
+</div><nav id="mobile-nav" class="mobile-nav" hidden aria-label="ناوبری موبایل" data-label-fa="ناوبری موبایل" data-label-en="Mobile navigation"><a href="#care"><span lang="fa">خدمات ما</span><span lang="en">Our care</span></a><a href="#space"><span lang="fa">فضای کلینیک</span><span lang="en">The space</span></a><a href="#sara"><span lang="fa">درباره دل‌آسا</span><span lang="en">Our story</span></a><a href="#podcast"><span lang="fa">پادکست</span><span lang="en">Podcast</span></a><a href="#visit"><span lang="fa">اطلاعات جلسات</span><span lang="en">Session details</span></a></nav></header>
+<main id="main">
+<section class="cover" aria-labelledby="welcome">
+<div class="hero wrap"><div class="hero-text">
+<p class="kicker"><span lang="fa">کلینیک روانشناسی و روان‌درمانی دل‌آسا</span><span lang="en">Psychology & Psychotherapy Clinic</span></p>
+<h1 id="welcome"><span lang="fa">جایی برای<br><em>بازگشت به خود.</em></span><span lang="en">A space to<br><em>come home</em><br class="en-break"> to yourself.</span></h1>
+<p class="intro"><span lang="fa">اینجا می‌توانی از آنچه در دلت می‌گذرد بگویی. در دل‌آسا، برای شنیدن داستان تو وقت می‌گذاریم.</span><span lang="en">There’s room here for what’s on your mind. At Del Asa, we take time to listen to your story.</span></p>
+<div class="hero-actions"><a class="button" href="#care"><span lang="fa">آشنایی با خدمات</span><span lang="en">Explore care</span></a>
+<a class="listen" href="#podcast"><span class="listen-icon"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-play"/></svg></span><span lang="fa">صدای دل‌آسا</span><span lang="en">Our podcast</span></a></div>
+</div>
+<figure class="room-mural" role="img" aria-label="تصویرسازی اتاق گفت‌وگو در غروب، رو به کوه‌های البرز">
+<picture class="dusk-art"><source media="(max-width: 700px)" srcset="assets/listening-room-dusk-small.webp"><img id="cover-print" src="assets/listening-room-dusk.webp" alt="" width="1536" height="1024" fetchpriority="high"></picture>
+<picture class="day-art"><source media="(max-width: 700px)" srcset="assets/listening-room-small.webp"><img id="day-print" src="assets/listening-room.webp" alt="" width="1536" height="1024" fetchpriority="low"></picture>
+</figure></div>
+<div class="cover-rail"><div class="wrap"><div class="light-control" role="group" aria-label="نور تصویر اتاق" data-label-fa="نور تصویر اتاق" data-label-en="Illustration lighting">
+<button data-light-choice="day" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span lang="fa">روز</span><span lang="en">Daylight</span></button>
+<button data-light-choice="dusk" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span lang="fa">غروب</span><span lang="en">Dusk</span></button></div>
+<a class="tour-link" href="#space"><span class="tour-lens"><img src="assets/reception-1.webp" width="48" height="48" alt=""></span><span lang="fa">تماشای فضای کلینیک</span><span lang="en">Tour the clinic</span><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></a>
+</div></div></section>
+<div class="facts"><div class="wrap fact-grid">
+<a class="fact in-person" href="#visit"><span class="fact-icon"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-chair"/></svg></span><span><strong><span lang="fa">جلسات حضوری</span><span lang="en">In-person therapy</span></strong><small><span lang="fa">تهران، محلهٔ پاسداران</span><span lang="en">Pasdaran, Tehran</span></small></span></a>
+<a class="fact online" href="#visit"><span class="fact-icon"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-globe"/></svg></span><span><strong><span lang="fa">مشاوره آنلاین</span><span lang="en">Online sessions</span></strong><small><span lang="fa">هماهنگ با منطقهٔ زمانی تو</span><span lang="en">Across time zones</span></small></span></a>
+<a class="fact " href="#open-heart"><span class="fact-icon"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-heart"/></svg></span><span><strong><span lang="fa">جلسات دل‌باز</span><span lang="en">Open Heart sessions</span></strong><small><span lang="fa">امکان دریافت جلسات با هزینهٔ کمتر</span><span lang="en">Reduced-fee care</span></small></span></a>
+</div></div>
+<section class="care wrap split" id="care">
+<div><p class="kicker"><span lang="fa">خدمات دل‌آسا</span><span lang="en">Our care</span></p><h2><span lang="fa">از کجا شروع کنیم؟</span><span lang="en">Where shall we begin?</span></h2><p class="body-copy"><span lang="fa">شاید موضوعی ذهنت را مشغول کرده، یا فقط می‌خواهی خودت را بهتر بشناسی. گفت‌وگو می‌تواند از همان‌جا آغاز شود.</span><span lang="en">Perhaps something is on your mind, or you’d simply like to know yourself better. Our conversation can start there.</span></p></div>
+<div class="topics"><details class="topic"><summary><i class="topic-art"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg></i><span lang="fa">خودشناسی و درمان فردی</span><span lang="en">Individual therapy</span><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p><span lang="fa">برای روزهای فرسودگی، سوگ و تغییر، یا وقتی که می‌خواهی خودت و احساساتت را بهتر بشناسی.</span><span lang="en">Space to explore exhaustion, grief and change, or simply to understand yourself and your feelings better.</span></p></details><details class="topic"><summary><i class="topic-art"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></i><span lang="fa">زوج‌ها و خانواده‌ها</span><span lang="en">Couples & families</span><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p><span lang="fa">فرصتی برای شنیدن همدیگر، شناختن الگوهای تکراری و پیدا کردن راه‌های تازه برای گفت‌وگو. خدمات کودک و نوجوان هم ارائه می‌شود.</span><span lang="en">Time to listen to each other, notice recurring patterns and find new ways to talk. Sessions for children and teenagers are also available.</span></p></details><details class="topic"><summary><i class="topic-art"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></i><span lang="fa">زنان و مادران</span><span lang="en">Women & motherhood</span><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p><span lang="fa">برای گفت‌وگو درباره هویت، مرزبندی و جایی که میان مراقبت از دیگران برای خودت می‌خواهی.</span><span lang="en">Explore identity, boundaries and how to make room for yourself while caring for others.</span></p></details><details class="topic"><summary><i class="topic-art"><svg class="icon" aria-hidden="true"><use href="#i-land"/></svg></i><span lang="fa">مهاجرت و شروع دوباره</span><span lang="en">Migration & new beginnings</span><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p><span lang="fa">برای دلتنگی، تنهایی و پرسش‌هایی که با زندگی در یک فرهنگ تازه و دوری از خانه پدیدار می‌شوند.</span><span lang="en">Support for homesickness, loneliness and the questions that come with building a life in a new culture.</span></p></details></div>
 </section>
-
-<!-- ============ BREATHE ============ -->
-<section class="breathe" id="breathe">
-  <div class="breathe__inner">
-    <p class="eyebrow"><span class="fa">قبل از هر چیز</span><span class="en">Before anything else</span></p>
-    <h2 class="h2"><span class="fa">اینجا لازم نیست نقش آدم قوی را بازی کنی.</span><span class="en">Here, you don't have to play the strong one.</span></h2>
-    <button class="breath" id="breath" aria-label="Breathing exercise">
-      <span class="breath__ring"></span>
-      <span class="breath__core"></span>
-      <span class="breath__label" id="breathLabel"><span class="fa">لمس کنید</span><span class="en">Tap to breathe</span></span>
-    </button>
-    <p class="breathe__note"><span class="fa">چهار ثانیه دم، چهار ثانیه نگه دار، شش ثانیه بازدم. همین که اینجایی، کافی است.</span><span class="en">Four seconds in, hold for four, six seconds out. Just being here is enough.</span></p>
-  </div>
-</section>
-
-<!-- ============ WHO IT'S FOR ============ -->
-<section class="foryou" id="for-you">
-  <div class="section-head reveal">
-    <p class="eyebrow"><span class="fa">دل‌آسا برای کیست؟</span><span class="en">Who is Del Asa for?</span></p>
-    <h2 class="h2"><span class="fa">سلامت روان فقط برای زمان بحران نیست.</span><span class="en">Mental health isn't only for moments of crisis.</span></h2>
-    <p class="lead"><span class="fa">کدام جمله، کمی شبیه حال این روزهای توست؟</span><span class="en">Which of these sounds a little like you lately?</span></p>
-  </div>
-
-  <div class="feel reveal" role="tablist">
-    <button class="chip is-active" data-feel="0"><span class="fa">«همیشه من قوی بوده‌ام…»</span><span class="en">“I've always been the strong one…”</span></button>
-    <button class="chip" data-feel="1"><span class="fa">«گذشته هنوز با من است»</span><span class="en">“The past is still with me”</span></button>
-    <button class="chip" data-feel="2"><span class="fa">«میان نقش‌هایم گم شده‌ام»</span><span class="en">“I've lost myself between my roles”</span></button>
-    <button class="chip" data-feel="3"><span class="fa">«دور از خانه‌ام»</span><span class="en">“I'm far from home”</span></button>
-    <button class="chip" data-feel="4"><span class="fa">«می‌خواهیم همدیگر را بهتر بفهمیم»</span><span class="en">“We want to understand each other”</span></button>
-    <button class="chip" data-feel="5"><span class="fa">«فقط می‌خواهم خودم را بشناسم»</span><span class="en">“I just want to know myself”</span></button>
-  </div>
-
-  <div class="feel__panels reveal">
-    <article class="panel is-active" data-panel="0">
-      <img src="assets/img/lounge-2.webp" alt="" class="panel__img">
-      <div class="panel__body">
-        <h3><span class="fa">برای کسانی که از نظر عاطفی خسته‌اند</span><span class="en">For the emotionally tired</span></h3>
-        <p><span class="fa">تو سال‌ها بار دیگران را به دوش کشیده‌ای. حالا نوبت خودت است که شنیده شوی — بی‌آنکه چیزی را ثابت کنی.</span><span class="en">You've carried everyone else for years. Now it's your turn to be heard — without having to prove anything.</span></p>
-      </div>
-    </article>
-    <article class="panel" data-panel="1">
-      <img src="assets/img/therapy-1.webp" alt="" class="panel__img">
-      <div class="panel__body">
-        <h3><span class="fa">برای کسانی که زخم‌های گذشته را حمل می‌کنند</span><span class="en">For those carrying old wounds</span></h3>
-        <p><span class="fa">کودکی دشوار، روابط آسیب‌زا، شکست عاطفی، سوگ… گذشته بخشی از داستان توست، اما تمام هویت تو نیست.</span><span class="en">A hard childhood, harmful relationships, heartbreak, grief… your past is part of your story — but not the whole of who you are.</span></p>
-      </div>
-    </article>
-    <article class="panel" data-panel="2">
-      <img src="assets/img/lounge-1.webp" alt="" class="panel__img">
-      <div class="panel__body">
-        <h3><span class="fa">برای زنان و مادران</span><span class="en">For women & mothers</span></h3>
-        <p><span class="fa">میان نقش مادری، همسری، شغلی و هویت فردی، گاهی خودمان را فراموش می‌کنیم. اینجا فضایی برای هویت زنانه، فرسودگی مادرانه، مرزبندی و خودمراقبتی است.</span><span class="en">Between being a mother, a partner, a professional and simply yourself, it's easy to disappear. Here is space for identity, maternal burnout, boundaries and self-care.</span></p>
-      </div>
-    </article>
-    <article class="panel" data-panel="3">
-      <img src="assets/img/corridor.webp" alt="" class="panel__img">
-      <div class="panel__body">
-        <h3><span class="fa">برای مهاجران و کسانی که دوباره شروع می‌کنند</span><span class="en">For migrants & new beginnings</span></h3>
-        <p><span class="fa">تنهایی، دلتنگی، دوری از خانواده، فرهنگی تازه و پرسش «من حالا کی هستم؟». ما این مسیر را از نزدیک می‌شناسیم — به زبان مادری‌ات.</span><span class="en">Loneliness, homesickness, distance from family, a new culture and the question “who am I now?”. We know this road closely — and we'll walk it in your mother tongue.</span></p>
-      </div>
-    </article>
-    <article class="panel" data-panel="4">
-      <img src="assets/img/therapy-3.webp" alt="" class="panel__img">
-      <div class="panel__body">
-        <h3><span class="fa">برای زوج‌ها و خانواده‌ها</span><span class="en">For couples & families</span></h3>
-        <p><span class="fa">برای ساختن رابطه‌ای سالم‌تر، گفت‌وگوی بهتر، مدیریت تعارض‌ها و فهمیدن عمیق‌تر یکدیگر. خدمات کودک و نوجوان نیز ارائه می‌شود.</span><span class="en">To build healthier bonds, talk more gently, move through conflict and understand each other more deeply. Children & teens are welcome too.</span></p>
-      </div>
-    </article>
-    <article class="panel" data-panel="5">
-      <img src="assets/img/reception-3.webp" alt="" class="panel__img">
-      <div class="panel__body">
-        <h3><span class="fa">برای کسانی که به دنبال شناخت خود هستند</span><span class="en">For those seeking themselves</span></h3>
-        <p><span class="fa">لازم نیست «مشکلی» داشته باشی. برای خودآگاهی، عزت‌نفس، مهارت‌های ارتباطی و زندگی آگاهانه‌تر هم می‌شود آمد.</span><span class="en">You don't need a “problem” to come. Self-awareness, self-worth, communication and a more conscious life are reasons enough.</span></p>
-      </div>
-    </article>
-  </div>
-
-  <blockquote class="bigquote reveal">
-    <span class="fa">«در دل‌آسا، انسان‌ها فقط برای حل مشکلاتشان نمی‌آیند؛ برای شناختن خودشان هم می‌آیند.»</span>
-    <span class="en">“At Del Asa, people don't only come to solve their problems — they come to know themselves.”</span>
-  </blockquote>
-</section>
-
-<!-- ============ THREE PILLARS ============ -->
-<section class="pillars" id="approach">
-  <div class="section-head reveal">
-    <p class="eyebrow"><span class="fa">هویت دل‌آسا</span><span class="en">What Del Asa stands on</span></p>
-    <h2 class="h2"><span class="fa">سه ستون، یک فضای امن</span><span class="en">Three pillars, one safe place</span></h2>
-  </div>
-  <div class="pillars__row">
-    <article class="pillar reveal">
-      <div class="pillar__arch"><span>۰۱</span></div>
-      <h3><span class="fa">انسان‌محور</span><span class="en">Human-centred</span></h3>
-      <p><span class="fa">دیدن انسان، نه برچسب‌ها. تو فقط «اضطراب» یا «افسردگی» یا یک پرونده نیستی؛ داستانی هستی که شنیدنش ارزش دارد.</span><span class="en">We see people, not labels. You are not “anxiety”, “depression” or a file number — you're a story worth listening to.</span></p>
-    </article>
-    <article class="pillar reveal">
-      <div class="pillar__arch pillar__arch--sage"><span>۰۲</span></div>
-      <h3><span class="fa">تخصص‌محور</span><span class="en">Expertise-led</span></h3>
-      <p><span class="fa">خدمات علمی و حرفه‌ای، با درمانگران دارای صلاحیت روشن، رویکرد درمانی مشخص و نظارت حرفه‌ای. تجربه انسانی در کنار تخصص، نه به جای آن.</span><span class="en">Evidence-based care from clearly qualified therapists, with defined approaches and professional supervision. Warmth beside expertise — never instead of it.</span></p>
-    </article>
-    <article class="pillar reveal">
-      <div class="pillar__arch pillar__arch--sand"><span>۰۳</span></div>
-      <h3><span class="fa">رشدمحور</span><span class="en">Growth-oriented</span></h3>
-      <p><span class="fa">فراتر از حل مشکل؛ در کنار درمان، مهارت شناخت احساسات، تنظیم هیجان، ارتباط سالم و تصمیم‌گیری آگاهانه را یاد می‌گیری.</span><span class="en">Beyond fixing a problem: alongside therapy you learn to name feelings, regulate emotions, connect in healthy ways and decide consciously.</span></p>
-    </article>
-  </div>
-</section>
-
-<!-- ============ DIFFERENCE ============ -->
-<section class="diff">
-  <div class="diff__grid">
-    <div class="diff__sticky reveal">
-      <p class="eyebrow"><span class="fa">چه چیزی ما را متفاوت می‌کند</span><span class="en">What makes us different</span></p>
-      <h2 class="h2"><span class="fa">تفاوت، در تجربه‌ای است که از اولین سلام تا آخرین جلسه حس می‌کنی.</span><span class="en">The difference is in how it feels — from the very first hello to the last session.</span></h2>
-      <div class="arch arch--small"><img src="assets/img/reception-4.webp" alt="Del Asa reception desk"></div>
-    </div>
-    <ol class="diff__list">
-      <li class="reveal"><h3><span class="fa">نگاه به انسان، نه فقط مشکل او</span><span class="en">The person, not just the problem</span></h3><p><span class="fa">هر انسان داستان، شخصیت و نیازهای منحصربه‌فرد خودش را دارد. ما نسخه یکسان برای همه نمی‌پیچیم.</span><span class="en">Every person has their own story, character and needs. We never hand out one prescription for all.</span></p></li>
-      <li class="reveal"><h3><span class="fa">توجه ویژه به دنیای زنان و مادری</span><span class="en">Special care for women & motherhood</span></h3><p><span class="fa">فضایی تخصصی برای هویت زنانه، فرسودگی مادرانه، تغییرات زندگی و مرزبندی — بدون محدود کردن خدمات به زنان.</span><span class="en">A dedicated space for female identity, maternal burnout, life transitions and boundaries — while welcoming everyone.</span></p></li>
-      <li class="reveal"><h3><span class="fa">همراهی در مهاجرت و تنهایی</span><span class="en">Companionship through migration & loneliness</span></h3><p><span class="fa">کمک تخصصی برای کسانی که در مسیر دوری، دلتنگی و بازسازی هویت خود هستند.</span><span class="en">Specialised support for those living with distance, longing and rebuilding who they are.</span></p></li>
-      <li class="reveal"><h3><span class="fa">درمان همراه با آموزش و خودشناسی</span><span class="en">Therapy woven with learning</span></h3><p><span class="fa">فقط برای صحبت کردن نمی‌آیی؛ ابزارهایی با خودت می‌بری که بعد از جلسه هم همراهت می‌مانند.</span><span class="en">You don't only come to talk — you leave with tools that stay with you long after the session.</span></p></li>
-      <li class="reveal"><h3><span class="fa">ارتباط انسانی و محترمانه</span><span class="en">Human, respectful connection</span></h3><p><span class="fa">تو یک نوبت در برنامه نیستی. احترام، رازداری، شنیده شدن و توجه به بازخوردت بخشی از فرهنگ ماست.</span><span class="en">You're not a slot in a calendar. Respect, confidentiality, being heard and valuing your feedback are part of our culture.</span></p></li>
-      <li class="reveal"><h3><span class="fa">تیم متخصص با صلاحیت‌های روشن</span><span class="en">A team with transparent credentials</span></h3><p><span class="fa">هر خدمت توسط متخصص دارای صلاحیت مرتبط، با نظارت حرفه‌ای و ارزیابی کیفیت ارائه می‌شود.</span><span class="en">Every service is delivered by a suitably qualified specialist, under supervision and continuous quality review.</span></p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ THE SPACE ============ -->
-<section class="space" id="space">
-  <div class="section-head section-head--row reveal">
-    <div>
-      <p class="eyebrow"><span class="fa">قدم بزن در دل‌آسا</span><span class="en">Walk through Del Asa</span></p>
-      <h2 class="h2"><span class="fa">فضایی که آرام نفس می‌کشد</span><span class="en">A space that breathes slowly</span></h2>
-    </div>
-    <p class="lead"><span class="fa">دیوارهای نرم، نورهای گرم، قوس‌هایی که آغوش می‌سازند. هر گوشه با این فکر ساخته شد که از لحظه ورود، کمی سبک‌تر شوی.</span><span class="en">Soft walls, warm light, arches that feel like an embrace. Every corner was shaped so you feel a little lighter the moment you arrive.</span></p>
-  </div>
-  <div class="tour" id="tour">
-    <figure class="tour__item"><div class="arch"><img src="assets/img/reception-2.webp" alt="" loading="lazy"></div><figcaption><span class="fa">ورودی — اولین سلام</span><span class="en">Entrance — the first hello</span></figcaption></figure>
-    <figure class="tour__item tour__item--low"><div class="arch"><img src="assets/img/corridor.webp" alt="" loading="lazy"></div><figcaption><span class="fa">راهرو — مسیر بازگشت</span><span class="en">Corridor — the way back in</span></figcaption></figure>
-    <figure class="tour__item"><div class="arch"><img src="assets/img/lounge-1.webp" alt="" loading="lazy"></div><figcaption><span class="fa">اتاق گفت‌وگو</span><span class="en">The conversation room</span></figcaption></figure>
-    <figure class="tour__item tour__item--low"><div class="arch"><img src="assets/img/therapy-2.webp" alt="" loading="lazy"></div><figcaption><span class="fa">جایی برای سکوت هم</span><span class="en">A place for silence, too</span></figcaption></figure>
-    <figure class="tour__item"><div class="arch"><img src="assets/img/therapy-1.webp" alt="" loading="lazy"></div><figcaption><span class="fa">اتاق زوج و خانواده</span><span class="en">Couples & family room</span></figcaption></figure>
-    <figure class="tour__item tour__item--low"><div class="arch"><img src="assets/img/desk.webp" alt="" loading="lazy"></div><figcaption><span class="fa">پذیرش</span><span class="en">Reception</span></figcaption></figure>
-    <figure class="tour__item"><div class="arch"><img src="assets/img/kitchen.webp" alt="" loading="lazy"></div><figcaption><span class="fa">یک فنجان چای، قبل از شروع</span><span class="en">A cup of tea before we begin</span></figcaption></figure>
-  </div>
-  <div class="tour__hint"><span class="fa">← بکشید →</span><span class="en">← drag →</span></div>
-</section>
-
-<!-- ============ SARA ============ -->
-<section class="sara" id="sara">
-  <div class="sara__grid">
-    <div class="sara__portrait reveal">
-      <div class="arch arch--sara">
-        <!-- TODO: replace with Sara's portrait photo -->
-        <div class="sara__placeholder">
-          <img src="assets/img/logo-mark.png" alt="">
-          <span class="fa">سارا موسوی</span><span class="en">Sara Mousavi</span>
-        </div>
-      </div>
-      <p class="sara__sig"><span class="fa">سارا موسوی، بنیان‌گذار دل‌آسا</span><span class="en">Sara Mousavi, founder of Del Asa</span></p>
-    </div>
-
-    <div class="sara__letter reveal">
-      <p class="eyebrow"><span class="fa">دل‌نوشته بنیان‌گذار</span><span class="en">A letter from our founder</span></p>
-      <h2 class="h2"><span class="fa">روایت زنی که از دل زندگی عبور کرد</span><span class="en">The story of a woman who walked through life — and kept going</span></h2>
-
-      <div class="letter">
-        <div class="fa">
-          <p>من سارا هستم؛ ۳۴ ساله، با کوله‌باری از خاطره‌ها، تجربه‌ها، زخم‌ها، رؤیاها و دوباره برخاستن‌ها…</p>
-          <p>اگر بخواهم خودم را در چند خط معرفی کنم، باید از دختری شروع کنم که روزی کودکی کرد، اما شاید همیشه فرصت نکرد آن‌طور که باید، کودکی کند.</p>
-          <p>عشق را تجربه کردم؛ با تمام زیبایی‌ها و گاهی تمام تلخی‌هایش. مهاجرت را تجربه کردم؛ و فهمیدم گاهی آدم می‌تواند میان جمعیت باشد و باز هم دلتنگ و تنها احساس کند. مادر شدن را تجربه کردم؛ و فهمیدم در کنار دوست داشتن دیگری، نباید خودم را از یاد ببرم.</p>
-          <div class="letter__more" id="letterMore">
-            <p>من از مسیرهایی عبور کرده‌ام که هر کدام چیزی از من گرفتند و در عوض چیزی به من آموختند. شکست عاطفی را شناختم و فهمیدم گاهی آدم نه فقط یک رابطه، بلکه تصویری از آینده‌ای را که در ذهنش ساخته، از دست می‌دهد.</p>
-            <p>من روزهایی از تنهایی را گذرانده‌ام که شاید از بیرون هیچ‌کس متوجه آن نمی‌شد. روزهایی که لبخند می‌زدم، کارهایم را انجام می‌دادم و ادامه می‌دادم، اما در درونم هزاران حرف ناگفته داشتم.</p>
-            <p>و مهم‌تر از همه، تغییر کردم. یاد گرفتم گذشته‌ام بخشی از داستان من است، اما تمام هویت من نیست. یاد گرفتم زخم‌هایم را انکار نکنم، احساساتم را جدی بگیرم و برای دوست داشته شدن، خودم را نادیده نگیرم.</p>
-            <p>من باور دارم پشت هر رفتار، احساسی وجود دارد؛ پشت هر سکوت، داستانی و پشت هر انسانی، جهانی از تجربه‌هایی که شاید هیچ‌وقت فرصت بیان شدن پیدا نکرده‌اند.</p>
-            <p>به باور من، روان‌شناسی فقط درباره اختلال‌ها و مشکلات نیست؛ درباره انسان است، درباره شناختن خود، فهمیدن احساسات، ترمیم رابطه با خویشتن و پیدا کردن راهی برای زندگی آگاهانه‌تر.</p>
-            <p>من هنوز در مسیر رشد هستم؛ هنوز یاد می‌گیرم، هنوز کشف می‌کنم و هنوز به نسخه‌های تازه‌تری از خودم نزدیک می‌شوم.</p>
-          </div>
-        </div>
-        <div class="en">
-          <p>I am Sara — thirty-four, carrying a bag full of memories, experiences, wounds, dreams, and many times of rising again…</p>
-          <p>To introduce myself in a few lines, I'd have to begin with a girl who had a childhood, but perhaps never quite had the chance to be a child the way she should have.</p>
-          <p>I have known love — all its beauty, and sometimes all its bitterness. I have known migration, and learned that you can stand in a crowd and still feel homesick and alone. I have known motherhood, and learned that while loving another, I must not forget myself.</p>
-          <div class="letter__more">
-            <p>I've walked paths that each took something from me and, in return, taught me something. I've known heartbreak, and learned that sometimes we lose not just a relationship, but the whole future we had imagined.</p>
-            <p>I've lived through lonely days no one could see from the outside — days I smiled, got things done and kept going, while a thousand unsaid words lived inside me.</p>
-            <p>And above all, I changed. I learned that my past is part of my story, but not my whole identity. I learned not to deny my wounds, to take my feelings seriously, and not to erase myself in order to be loved.</p>
-            <p>I believe behind every behaviour there is a feeling; behind every silence, a story; and behind every person, a world of experiences that may never have found a voice.</p>
-            <p>To me, psychology isn't only about disorders and problems. It's about people — knowing yourself, understanding your feelings, repairing your relationship with yourself, and finding a more conscious way to live.</p>
-            <p>I am still growing — still learning, still discovering, still moving towards newer versions of myself.</p>
-          </div>
-        </div>
-        <button class="link-soft" id="letterToggle"><span class="fa">ادامه دل‌نوشته</span><span class="en">Read the full letter</span></button>
-      </div>
-    </div>
-  </div>
-
-  <figure class="child-note reveal">
-    <p class="child-note__to"><span class="fa">به سارای کودک:</span><span class="en">To little Sara:</span></p>
-    <blockquote>
-      <span class="fa">«تو قرار نیست همه دردهای دنیا را به دوش بکشی. قرار نیست همیشه برای دیگران قوی باشی. تو هم حق داری دیده شوی، شنیده شوی، دوست داشته شوی و گاهی به آغوش امنی پناه ببری.»</span>
-      <span class="en">“You are not meant to carry all the pain in the world. You don't always have to be strong for others. You, too, deserve to be seen, to be heard, to be loved — and sometimes, to rest in a safe embrace.”</span>
-    </blockquote>
-    <figcaption><span class="fa">این همان آغوشی است که دل‌آسا می‌خواهد باشد.</span><span class="en">This is the embrace Del Asa wants to be.</span></figcaption>
-  </figure>
-</section>
-
-<!-- ============ MINDS ON OUR WALL ============ -->
-<section class="minds">
-  <div class="section-head reveal">
-    <p class="eyebrow"><span class="fa">رویکردهای درمانی</span><span class="en">Therapeutic approaches</span></p>
-    <h2 class="h2"><span class="fa">ذهن‌هایی که روی دیوار ما زندگی می‌کنند</span><span class="en">The minds that live on our walls</span></h2>
-    <p class="lead"><span class="fa">در دل‌آسا تابلوی این اندیشمندان را هر روز می‌بینیم؛ یادآوری اینکه کار ما ریشه در علم دارد. درمانگران ما متناسب با نیاز تو، از رویکردهای علمی و معتبر بهره می‌گیرند.</span><span class="en">We pass their portraits every day — a reminder that our work is rooted in science. Our therapists draw on established, evidence-based approaches, chosen around what you need.</span></p>
-  </div>
-  <div class="wall">
-    <div class="wall__band" aria-hidden="true"></div>
-    <div class="wall__frames">
-      <figure class="frame reveal"><img src="assets/minds/frankl.webp" alt="Viktor Frankl — Logotherapy" loading="lazy"><figcaption><span class="fa">معنادرمانی</span><span class="en">Meaning-centred therapy</span></figcaption></figure>
-      <figure class="frame reveal"><img src="assets/minds/beck.webp" alt="Aaron Beck — Cognitive Therapy" loading="lazy"><figcaption><span class="fa">درمان شناختی‌رفتاری</span><span class="en">Cognitive-behavioural therapy</span></figcaption></figure>
-      <figure class="frame reveal"><img src="assets/minds/maslow.webp" alt="Abraham Maslow — Humanistic Psychology" loading="lazy"><figcaption><span class="fa">رویکرد انسان‌گرا</span><span class="en">Humanistic approach</span></figcaption></figure>
-      <figure class="frame reveal"><img src="assets/minds/jung.webp" alt="Carl Jung — Analytical Psychology" loading="lazy"><figcaption><span class="fa">روانشناسی تحلیلی</span><span class="en">Analytical psychology</span></figcaption></figure>
-      <figure class="frame reveal"><img src="assets/minds/freud.webp" alt="Sigmund Freud — Psychoanalysis" loading="lazy"><figcaption><span class="fa">روان‌پویشی</span><span class="en">Psychodynamic</span></figcaption></figure>
-      <figure class="frame reveal"><img src="assets/minds/skinner.webp" alt="B. F. Skinner — Behaviourism" loading="lazy"><figcaption><span class="fa">رفتاری</span><span class="en">Behavioural</span></figcaption></figure>
-      <figure class="frame reveal"><img src="assets/minds/kahneman.webp" alt="Daniel Kahneman — Cognitive Psychology" loading="lazy"><figcaption><span class="fa">روانشناسی شناختی</span><span class="en">Cognitive psychology</span></figcaption></figure>
-      <figure class="frame reveal"><img src="assets/minds/loftus.webp" alt="Elizabeth Loftus — Memory Research" loading="lazy"><figcaption><span class="fa">پژوهش حافظه</span><span class="en">Memory research</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SERVICES ============ -->
-<section class="services" id="services">
-  <div class="section-head reveal">
-    <p class="eyebrow"><span class="fa">خدمات</span><span class="en">Services</span></p>
-    <h2 class="h2"><span class="fa">هر جا که هستی، راهی برای رسیدن هست</span><span class="en">Wherever you are, there's a way in</span></h2>
-  </div>
-  <div class="modes">
-    <article class="mode reveal">
-      <img src="assets/img/therapy-3.webp" alt="" loading="lazy">
-      <div class="mode__body">
-        <h3><span class="fa">جلسات حضوری</span><span class="en">In-person sessions</span></h3>
-        <p><span class="fa">در فضای آرام دل‌آسا در پاسداران تهران؛ برای کسانی که ارتباط رو‌در‌رو را ترجیح می‌دهند.</span><span class="en">In the calm of our clinic in Pasdaran, Tehran, for those who prefer meeting face to face.</span></p>
-      </div>
-    </article>
-    <article class="mode mode--online reveal">
-      <div class="mode__globe" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="mode__body">
-        <h3><span class="fa">مشاوره آنلاین، از هر کشوری</span><span class="en">Online, from any country</span></h3>
-        <p><span class="fa">برای مهاجران، کسانی که دورند یا زمان کمی دارند. نوبت را مستقیم از همین سایت بگیر؛ ما ساعت را با منطقه زمانی تو هماهنگ می‌کنیم.</span><span class="en">For migrants, the far-away and the time-poor. Book right here — we'll match the hour to your time zone.</span></p>
-      </div>
-    </article>
-  </div>
-
-  <ul class="topics reveal">
-    <li><span class="fa">کودک و نوجوان</span><span class="en">Children & teens</span></li>
-    <li><span class="fa">بزرگسالان</span><span class="en">Adults</span></li>
-    <li><span class="fa">زنان و مادران</span><span class="en">Women & mothers</span></li>
-    <li><span class="fa">مردان</span><span class="en">Men</span></li>
-    <li><span class="fa">زوج‌درمانی</span><span class="en">Couples therapy</span></li>
-    <li><span class="fa">خانواده‌درمانی</span><span class="en">Family therapy</span></li>
-    <li><span class="fa">مهاجرت و سازگاری</span><span class="en">Migration & adjustment</span></li>
-    <li><span class="fa">سوگ و فقدان</span><span class="en">Grief & loss</span></li>
-    <li><span class="fa">شکست عاطفی</span><span class="en">Heartbreak</span></li>
-    <li><span class="fa">عزت‌نفس و خودشناسی</span><span class="en">Self-worth & self-discovery</span></li>
-  </ul>
-
-  <!-- reduced-fee sessions -->
-  <article class="openheart reveal">
-    <img src="assets/img/logo-mark.png" alt="" class="openheart__mark">
-    <div>
-      <h3><span class="fa">جلسات «دل‌باز» — برای وقتی که توان مالی کافی نیست</span><span class="en">“Open Heart” sessions — for when money is tight</span></h3>
-      <p><span class="fa">باور داریم هیچ‌کس نباید به خاطر شرایط مالی از حمایت روانی محروم بماند. برای کسانی که توان پرداخت هزینه کامل را ندارند، پس از بررسی دقیق شرایط، جلسات با هزینه‌ای بسیار کمتر و نمادین ارائه می‌شود.</span><span class="en">We believe no one should go without support because of money. For those who can't afford the full fee, after a careful and confidential review, we offer sessions at a greatly reduced, symbolic cost.</span></p>
-      <a href="#book" class="link-soft" data-preset="openheart"><span class="fa">درخواست جلسه دل‌باز ←</span><span class="en">Request an Open Heart session →</span></a>
-    </div>
-  </article>
-</section>
-
-<!-- ============ PODCAST / EVENTS / COURSES ============ -->
-<section class="gather" id="gatherings">
-  <div class="section-head reveal">
-    <p class="eyebrow"><span class="fa">بیرون از اتاق درمان</span><span class="en">Beyond the therapy room</span></p>
-    <h2 class="h2"><span class="fa">صدا، دورهمی و یادگیری</span><span class="en">Voices, gatherings & learning</span></h2>
-  </div>
-  <div class="gather__grid">
-    <article class="card card--podcast reveal">
-      <p class="tag"><span class="fa">پادکست</span><span class="en">Podcast</span></p>
-      <h3><span class="fa">صدای دل‌آسا</span><span class="en">The Voice of Del Asa</span></h3>
-      <p><span class="fa">گفت‌وگوهایی آرام درباره احساسات، رابطه‌ها، مهاجرت و بازگشت به خود.</span><span class="en">Gentle conversations about feelings, relationships, migration and coming home to yourself.</span></p>
-      <p class="episode"><span class="fa">قسمت اول</span><span class="en">Episode 1</span> · <span dir="ltr">7:54</span></p>
-      <div class="player" id="player">
-        <audio src="assets/podcast/episode-01.mp3" preload="metadata"></audio>
-        <button class="player__btn" aria-label="Play / pause"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-        <div class="player__wave" role="slider" aria-label="Seek" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" dir="ltr"><i style="--h:20%"></i><i style="--h:28%"></i><i style="--h:18%"></i><i style="--h:48%"></i><i style="--h:40%"></i><i style="--h:82%"></i><i style="--h:66%"></i><i style="--h:80%"></i><i style="--h:78%"></i><i style="--h:70%"></i><i style="--h:86%"></i><i style="--h:80%"></i><i style="--h:78%"></i><i style="--h:78%"></i><i style="--h:100%"></i><i style="--h:48%"></i><i style="--h:74%"></i><i style="--h:74%"></i><i style="--h:50%"></i><i style="--h:54%"></i><i style="--h:78%"></i><i style="--h:84%"></i><i style="--h:64%"></i><i style="--h:20%"></i><i style="--h:58%"></i><i style="--h:44%"></i><i style="--h:72%"></i><i style="--h:66%"></i><i style="--h:86%"></i><i style="--h:62%"></i><i style="--h:86%"></i><i style="--h:78%"></i><i style="--h:76%"></i><i style="--h:78%"></i><i style="--h:28%"></i><i style="--h:24%"></i><i style="--h:34%"></i><i style="--h:24%"></i><i style="--h:26%"></i><i style="--h:40%"></i><i style="--h:26%"></i><i style="--h:58%"></i><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:58%"></i><i style="--h:44%"></i><i style="--h:64%"></i><i style="--h:30%"></i></div>
-        <span class="player__time" dir="ltr">0:00</span>
-      </div>
-    </article>
-    <article class="card card--event reveal">
-      <p class="tag"><span class="fa">رویداد</span><span class="en">Event</span></p>
-      <div class="event__date"><span class="fa">به‌زودی</span><span class="en">Soon</span></div>
-      <h3><span class="fa">رونمایی از دل‌آسا</span><span class="en">The unveiling of Del Asa</span></h3>
-      <p><span class="fa">درهای دل‌آسا را با هم باز می‌کنیم. تاریخ و جزئیات به‌زودی اعلام می‌شود.</span><span class="en">We'll open Del Asa's doors together. Date and details coming soon.</span></p>
-      <a href="#book" class="link-soft" data-preset="event"><span class="fa">خبرم کنید ←</span><span class="en">Notify me →</span></a>
-    </article>
-    <article class="card card--course reveal">
-      <p class="tag"><span class="fa">دوره‌ها و کارگاه‌ها</span><span class="en">Courses & workshops</span></p>
-      <ul class="courses">
-        <li><span class="fa">مرزبندی سالم و خودمراقبتی</span><span class="en">Healthy boundaries & self-care</span></li>
-        <li><span class="fa">مادری بدون فراموش کردن خود</span><span class="en">Motherhood without losing yourself</span></li>
-        <li><span class="fa">ریشه در خاک تازه: مهاجرت</span><span class="en">Roots in new soil: migration</span></li>
-        <li><span class="fa">زبان احساسات در رابطه</span><span class="en">The language of feelings in relationships</span></li>
-      </ul>
-      <p class="muted"><span class="fa">عنوان‌ها و زمان‌بندی نهایی به‌زودی.</span><span class="en">Final titles and dates to be announced.</span></p>
-    </article>
-  </div>
-</section>
-
-<!-- ============ BOOKING ============ -->
-<section class="book" id="book">
-  <div class="book__grid">
-    <div class="book__intro reveal">
-      <p class="eyebrow"><span class="fa">رزرو جلسه</span><span class="en">Book a session</span></p>
-      <h2 class="h2"><span class="fa">قدم اول، همیشه سخت‌ترین است. ما همین‌جاییم.</span><span class="en">The first step is always the hardest. We're right here.</span></h2>
-      <ol class="steps">
-        <li><b>۱</b><div><span class="fa">فرم کوتاه را پر کن — هر چقدر که دوست داری بگو.</span><span class="en">Fill in the short form — share as much as you like.</span></div></li>
-        <li><b>۲</b><div><span class="fa">ظرف ۲۴ ساعت با تو تماس می‌گیریم تا نیازت را بهتر بفهمیم.</span><span class="en">We reach out within 24 hours to understand what you need.</span></div></li>
-        <li><b>۳</b><div><span class="fa">درمانگری متناسب با تو و زمانی مناسب انتخاب می‌کنیم.</span><span class="en">We match you with the right therapist and a time that works.</span></div></li>
-        <li><b>۴</b><div><span class="fa">حضوری یا آنلاین، اولین گفت‌وگو شروع می‌شود.</span><span class="en">In person or online, your first conversation begins.</span></div></li>
-      </ol>
-      <p class="muted small"><span class="fa">همه اطلاعات تو محرمانه می‌ماند.</span><span class="en">Everything you share stays confidential.</span></p>
-    </div>
-
-    <form class="form reveal" id="bookForm" novalidate>
-      <div class="form__toggle" role="radiogroup">
-        <label><input type="radio" name="mode" value="in-person" checked><span><span class="fa">حضوری</span><span class="en">In person</span></span></label>
-        <label><input type="radio" name="mode" value="online"><span><span class="fa">آنلاین</span><span class="en">Online</span></span></label>
-      </div>
-      <label class="field"><span class="field__l"><span class="fa">نام</span><span class="en">Your name</span></span><input name="name" required autocomplete="name"></label>
-      <div class="field-row">
-        <label class="field"><span class="field__l"><span class="fa">تلفن یا واتس‌اپ</span><span class="en">Phone / WhatsApp</span></span><input name="phone" required inputmode="tel" autocomplete="tel" dir="ltr"></label>
-        <label class="field"><span class="field__l"><span class="fa">کشور محل زندگی</span><span class="en">Country you live in</span></span><input name="country" autocomplete="country-name"></label>
-      </div>
-      <label class="field"><span class="field__l"><span class="fa">این جلسه برای…</span><span class="en">This session is for…</span></span>
-        <select name="who">
-          <option value="me" data-fa="خودم" data-en="Myself">خودم</option>
-          <option value="couple" data-fa="ما دو نفر (زوج)" data-en="The two of us (couple)">ما دو نفر (زوج)</option>
-          <option value="family" data-fa="خانواده" data-en="Our family">خانواده</option>
-          <option value="child" data-fa="فرزندم (کودک یا نوجوان)" data-en="My child or teen">فرزندم (کودک یا نوجوان)</option>
-          <option value="openheart" data-fa="درخواست جلسه دل‌باز" data-en="Open Heart (reduced fee) request">درخواست جلسه دل‌باز</option>
-          <option value="event" data-fa="خبرم کنید درباره رویدادها" data-en="Tell me about events">خبرم کنید درباره رویدادها</option>
-        </select>
-      </label>
-      <label class="field"><span class="field__l"><span class="fa">اگر دوست داری، کمی بگو (اختیاری)</span><span class="en">If you'd like, tell us a little (optional)</span></span><textarea name="note" rows="3"></textarea></label>
-      <button class="btn btn--full" type="submit"><span class="fa">ارسال درخواست</span><span class="en">Send request</span></button>
-      <div class="form__done" id="formDone" hidden>
-        <img src="assets/img/logo-mark.png" alt="">
-        <h3><span class="fa">رسید. ممنون که به خودت فرصت دادی.</span><span class="en">Received. Thank you for giving yourself this chance.</span></h3>
-        <p><span class="fa">به‌زودی با تو تماس می‌گیریم.</span><span class="en">We'll be in touch very soon.</span></p>
-      </div>
-    </form>
-  </div>
-  <p class="crisis"><span class="fa">اگر در شرایط اضطراری هستی یا به آسیب زدن به خودت فکر می‌کنی، لطفاً همین حالا با اورژانس محلی (در ایران ۱۱۵، یا اورژانس اجتماعی ۱۲۳) تماس بگیر.</span><span class="en">If you're in immediate danger or thinking about harming yourself, please call local emergency services now (in Iran: 115, or the social emergency line 123).</span></p>
-</section>
-
-<!-- ============ JOIN ============ -->
-<section class="join reveal">
-  <div class="join__inner">
-    <div>
-      <p class="eyebrow"><span class="fa">همکاری با دل‌آسا</span><span class="en">Work with us</span></p>
-      <h2 class="h2"><span class="fa">درمانگری هستی که انسان را فراتر از برچسب‌ها می‌بیند؟</span><span class="en">A therapist who sees people beyond their labels?</span></h2>
-      <p><span class="fa">ما به دنبال روانشناسان و مشاوران دارای صلاحیت هستیم که علم و همدلی را کنار هم می‌خواهند. رزومه‌ات را برای ما بفرست.</span><span class="en">We're looking for qualified psychologists and counsellors who hold science and empathy side by side. Send us your CV.</span></p>
-    </div>
-    <a href="mailto:info@example.com?subject=Therapist%20application" class="btn btn--light"><span class="fa">ارسال رزومه</span><span class="en">Send your CV</span></a>
-  </div>
-</section>
-
-</main>
-
-<!-- ============ FOOTER ============ -->
-<footer class="foot">
-  <div class="foot__top">
-    <img src="assets/img/logo-full.png" alt="Del Asa — کلینیک روانشناسی و روان‌درمانی" class="foot__logo">
-    <p class="foot__motto"><span class="fa">دل‌آسا؛ چون هر انسانی شایسته فرصتی دوباره برای شناختن، پذیرفتن و ساختن خویشتن است.</span><span class="en">Del Asa — because every person deserves another chance to know, accept and build themselves.</span></p>
-  </div>
-  <div class="foot__cols">
-    <div><h4><span class="fa">نشانی</span><span class="en">Visit</span></h4><p><span class="fa">تهران، پاسداران، پایین‌تر از برج سفید، بین بوستان سوم و چهارم، ساختمان سیمرغ، پلاک ۲۱۹، طبقه چهارم، واحد ۱۲</span><span class="en">Simorgh Building, No. 219, 4th floor, Unit 12 — between 3rd &amp; 4th Bustan St., below Borj-e Sefid, Pasdaran, Tehran, Iran</span></p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Simorgh+Building+219+Bustan+Pasdaran+Tehran" target="_blank" rel="noopener" class="link-soft"><span class="fa">مسیریابی ←</span><span class="en">Directions →</span></a></p></div>
-    <div><h4><span class="fa">ساعات</span><span class="en">Hours</span></h4><p><span class="fa">با هماهنگی قبلی</span><span class="en">By appointment</span></p></div>
-    <div><h4><span class="fa">در ارتباط باشیم</span><span class="en">Stay close</span></h4><p><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a> · <a href="mailto:info@example.com">Email</a></p></div>
-  </div>
-  <p class="foot__copy">© <span id="year"></span> Del Asa · <span class="fa">کلینیک روانشناسی سارا موسوی</span><span class="en">Sara Mousavi Psychology Clinic</span></p>
-</footer>
-
-<script src="app.js?v=4"></script>
-</body>
-</html>
+<section class="studio" id="space"><div class="wrap studio-grid">
+<div class="studio-text"><div class="studio-intro"><p class="kicker"><span lang="fa">فضای دل‌آسا</span><span lang="en">Inside Del Asa</span></p><h2><span lang="fa">پیش از اولین سلام،<br><em>سری به دل‌آسا بزن.</em></span><span lang="en">Before the first hello,<br><em>step inside.</em></span></h2>
+<p class="body-copy"><span lang="fa">از پذیرش تا اتاق گفت‌وگو، با فضای کلینیک ما در پاسداران آشنا شو.</span><span lang="en">Take a look around our clinic in Pasdaran, from the reception desk to the room where we meet.</span></p>
+</div><div class="room-list"><button class="room-thumb" data-room="0" aria-pressed="true" aria-controls="room-photo"><img src="assets/reception-1.webp" width="120" height="80" alt="" loading="lazy"><span lang="fa">پذیرش کلینیک</span><span lang="en">Reception</span></button>
+<button class="room-thumb" data-room="1" aria-pressed="false" aria-controls="room-photo"><img src="assets/therapy-1.webp" width="120" height="80" alt="" loading="lazy"><span lang="fa">اتاق گفت‌وگو</span><span lang="en">Conversation room</span></button>
+<button class="room-thumb" data-room="2" aria-pressed="false" aria-controls="room-photo"><img src="assets/lounge-2.webp" width="120" height="80" alt="" loading="lazy"><span lang="fa">فضای انتظار</span><span lang="en">Waiting lounge</span></button>
+<button class="room-thumb" data-room="3" aria-pressed="false" aria-controls="room-photo"><img src="assets/therapy-3.webp" width="120" height="80" alt="" loading="lazy"><span lang="fa">اتاق درمان</span><span lang="en">Therapy room</span></button>
+<button class="room-thumb" data-room="4" aria-pressed="false" aria-controls="room-photo"><img src="assets/corridor.webp" width="120" height="80" alt="" loading="lazy"><span lang="fa">راهروی کلینیک</span><span lang="en">The corridor</span></button>
+<button class="room-thumb" data-room="5" aria-pressed="false" aria-controls="room-photo"><img src="assets/reception-2.webp" width="120" height="80" alt="" loading="lazy"><span lang="fa">ورودی کلینیک</span><span lang="en">The entrance</span></button></div></div>
+<figure class="room-picture"><button id="enlarge-room" class="photo-button" aria-haspopup="dialog" aria-label="نمایش عکس در ابعاد بزرگ" data-label-fa="نمایش عکس در ابعاد بزرگ" data-label-en="Enlarge room photograph"><img id="room-photo" src="assets/reception-1.webp" alt="پذیرش دل‌آسا" loading="lazy" width="1100" height="860"><span class="expand-icon"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></span></button>
+<figcaption><span class="photo-loc"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span lang="fa">پاسداران، تهران</span><span lang="en">Pasdaran, Tehran</span></span><span id="room-caption" aria-live="polite"><span lang="fa">پذیرش کلینیک</span><span lang="en">Reception</span></span></figcaption></figure>
+</div></section>
+<section class="founder" id="sara"><div class="letter-card"><div class="stamp" aria-hidden="true"><img src="assets/logo-mark.webp" alt=""></div><p class="kicker"><span lang="fa">از زبان بنیان‌گذار</span><span lang="en">From our founder</span></p>
+<blockquote><span lang="fa">«من باور دارم پشت هر رفتار، احساسی وجود دارد؛ پشت هر سکوت، داستانی.»</span><span lang="en">“I believe behind every behaviour there is a feeling. Behind every silence, a story.”</span></blockquote>
+<div class="attribution"><span class="signature"><span lang="fa">سارا موسوی</span><span lang="en">Sara Mousavi</span></span><span class="muted"><span lang="fa">بنیان‌گذار دل‌آسا</span><span lang="en">Founder of Del Asa</span></span></div>
+<button class="text-button" id="read-letter"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-book"/></svg><span lang="fa">خواندن دل‌نوشتهٔ سارا</span><span lang="en">Read Sara’s letter</span></button>
+</div></section>
+<section class="pod-section" id="podcast"><div class="wrap podcast-grid">
+<div class="record-set" aria-hidden="true"><div class="vinyl"><i></i></div><div class="record-sleeve"><div class="sleeve-inner"><b>DEL ASA</b><div class="record-rings"><i></i></div><span>صدای دل‌آسا</span><small>THE VOICE OF DEL ASA</small></div></div></div>
+<div class="pod-copy"><p class="kicker"><span lang="fa">بیرون از اتاق درمان</span><span lang="en">Beyond the therapy room</span></p><h2><span lang="fa">صدای دل‌آسا</span><span lang="en">The voice of Del Asa</span></h2>
+<p class="body-copy"><span lang="fa">گفت‌وگوهایی دربارهٔ احساسات، رابطه‌ها، مهاجرت و بازگشت به خود.</span><span lang="en">Conversations about feelings, relationships, migration and finding your way back to yourself.</span></p>
+<div class="episode-info"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-headphones"/></svg><span lang="fa">قسمت اول · فارسی</span><span lang="en">Episode one · In Persian</span></div>
+<audio id="episode" controls preload="metadata" src="assets/voice-of-del-asa.mp3"></audio>
+<div id="player" class="player" hidden><button class="play-pause" aria-label="پخش قسمت اول" data-label-fa="پخش قسمت اول" data-label-en="Play episode one"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-play"/></svg><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-pause"/></svg></button>
+<div class="wave-track"><div class="wave-ink" aria-hidden="true"></div><i class="playhead" aria-hidden="true"></i><input id="seek" dir="ltr" type="range" min="0" max="100" step="0.1" value="0" aria-label="موقعیت پخش" data-label-fa="موقعیت پخش" data-label-en="Playback position">
+</div><div class="player-time" dir="ltr"><output id="elapsed">0:00</output><span aria-hidden="true"> / </span><span id="duration"></span></div></div><p id="audio-message" hidden><span lang="fa">امکان پخش در این مرورگر وجود ندارد.</span><span lang="en">Playback is unavailable in this browser.</span> <a href="assets/voice-of-del-asa.mp3"><span lang="fa">باز کردن فایل صوتی</span><span lang="en">Open the audio file</span></a></p>
+</div></div></section>
+<section class="visit wrap split" id="visit"><div><p class="kicker"><span lang="fa">جلسات و نشانی</span><span lang="en">Sessions & directions</span></p><h2><span lang="fa">دیدار در دل‌آسا</span><span lang="en">Meeting at Del Asa</span></h2><p class="body-copy"><span lang="fa">می‌توانیم در اتاق درمان یا از راه دور همدیگر را ببینیم. جلسات با هماهنگی قبلی برگزار می‌شوند.</span><span lang="en">We can meet in the therapy room or online. All sessions are by appointment.</span></p>
+</div><div class="visit-info"><div class="visit-tabs">
+<button data-mode="in-person" aria-pressed="true"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-chair"/></svg><span lang="fa">حضوری</span><span lang="en">In person</span></button><button data-mode="online" aria-pressed="false"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-globe"/></svg><span lang="fa">آنلاین</span><span lang="en">Online</span></button></div>
+<div id="in-person"><h3><span lang="fa">پاسداران، تهران</span><span lang="en">Pasdaran, Tehran</span></h3><p><span lang="fa">پایین‌تر از برج سفید، بین بوستان سوم و چهارم، ساختمان سیمرغ، پلاک ۲۱۹، طبقه چهارم، واحد ۱۲</span><span lang="en">Simorgh Building, No. 219, 4th floor, Unit 12. Between 3rd and 4th Bustan Streets, below Borj-e Sefid, Pasdaran, Tehran.</span></p>
+<a class="text-button" href="https://www.google.com/maps/search/?api=1&amp;query=Simorgh+Building+219+Bustan+Pasdaran+Tehran" target="_blank" rel="noopener"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span lang="fa">مسیریابی روی نقشه</span><span lang="en">Open directions</span></a></div>
+<div id="online" hidden><h3><span lang="fa">از هر جا که هستی</span><span lang="en">Wherever you are</span></h3><p><span lang="fa">برای کسانی که دور از تهران زندگی می‌کنند یا ارتباط از راه دور را ترجیح می‌دهند. زمان جلسه با منطقهٔ زمانی تو هماهنگ می‌شود.</span><span lang="en">For people living outside Tehran or those who prefer meeting remotely. Session times are arranged around your time zone.</span></p></div>
+<details id="open-heart" class="topic"><summary><span lang="fa">دربارهٔ جلسات دل‌باز</span><span lang="en">About Open Heart sessions</span><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p><span lang="fa">اگر پرداخت هزینهٔ کامل جلسه برایت دشوار است، دل‌آسا پس از بررسی شرایط، امکان جلسات با هزینهٔ کمتر را فراهم می‌کند.</span><span lang="en">If the full fee is difficult to manage, Del Asa considers individual circumstances for reduced-fee sessions.</span></p></details>
+</div></section></main>
+<footer><div class="wrap foot"><a href="#main" class="brand" aria-label="بازگشت به بالای صفحه" data-label-fa="بازگشت به بالای صفحه" data-label-en="Back to top"><img class="brand-mark" src="assets/logo-mark.webp" alt=""><img class="brand-word" src="assets/logo-word.webp" alt="دل‌آسا · Del Asa"></a>
+<p><span lang="fa">کلینیک روانشناسی و روان‌درمانی سارا موسوی</span><span lang="en">Sara Mousavi Psychology & Psychotherapy Clinic</span></p>
+<a href="#main" class="foot-top"><span lang="fa">بازگشت به بالا</span><span lang="en">Back to top</span></a></div></footer>
+<dialog id="room-viewer" aria-labelledby="viewer-label">
+<div class="viewer-toolbar"><span id="viewer-label"><span lang="fa">فضای دل‌آسا</span><span lang="en">Inside Del Asa</span></span>
+<button id="close-viewer" aria-label="بستن عکس" data-label-fa="بستن عکس" data-label-en="Close photograph" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<img id="viewer-photo" alt="" width="1280" height="1280">
+<div class="viewer-caption"><span id="viewer-caption" aria-live="polite"></span><span id="viewer-index" dir="ltr"></span></div>
+<div class="viewer-controls"><button id="previous-room"><span lang="fa">عکس قبلی</span><span lang="en">Previous photo</span></button><button id="next-room"><span lang="fa">عکس بعدی</span><span lang="en">Next photo</span></button></div></dialog>
+<dialog id="letter" aria-labelledby="letter-title"><button class="close" id="close-letter" aria-label="بستن دل‌نوشته" data-label-fa="بستن دل‌نوشته" data-label-en="Close letter"><svg class="icon " aria-hidden="true" focusable="false"><use href="#i-close"/></svg></button><p class="kicker"><span lang="fa">بنیان‌گذار دل‌آسا</span><span lang="en">Founder of Del Asa</span></p><h2 id="letter-title"><span lang="fa">دل‌نوشتهٔ سارا</span><span lang="en">A letter from Sara</span></h2>
+<div class="letter-copy"><section lang="fa"><p>من سارا هستم؛ ۳۴ ساله، با کوله‌باری از خاطره‌ها، تجربه‌ها، زخم‌ها، رؤیاها و دوباره برخاستن‌ها…</p><p>اگر بخواهم خودم را در چند خط معرفی کنم، باید از دختری شروع کنم که روزی کودکی کرد، اما شاید همیشه فرصت نکرد آن‌طور که باید، کودکی کند.</p><p>عشق را تجربه کردم؛ با تمام زیبایی‌ها و گاهی تمام تلخی‌هایش. مهاجرت را تجربه کردم؛ و فهمیدم گاهی آدم می‌تواند میان جمعیت باشد و باز هم دلتنگ و تنها احساس کند. مادر شدن را تجربه کردم؛ و فهمیدم در کنار دوست داشتن دیگری، نباید خودم را از یاد ببرم.</p><p>من از مسیرهایی عبور کرده‌ام که هر کدام چیزی از من گرفتند و در عوض چیزی به من آموختند. شکست عاطفی را شناختم و فهمیدم گاهی آدم نه فقط یک رابطه، بلکه تصویری از آینده‌ای را که در ذهنش ساخته، از دست می‌دهد.</p><p>من روزهایی از تنهایی را گذرانده‌ام که شاید از بیرون هیچ‌کس متوجه آن نمی‌شد. روزهایی که لبخند می‌زدم، کارهایم را انجام می‌دادم و ادامه می‌دادم، اما در درونم هزاران حرف ناگفته داشتم.</p><p>و مهم‌تر از همه، تغییر کردم. یاد گرفتم گذشته‌ام بخشی از داستان من است، اما تمام هویت من نیست. یاد گرفتم زخم‌هایم را انکار نکنم، احساساتم را جدی بگیرم و برای دوست داشته شدن، خودم را نادیده نگیرم.</p><p>من باور دارم پشت هر رفتار، احساسی وجود دارد؛ پشت هر سکوت، داستانی و پشت هر انسانی، جهانی از تجربه‌هایی که شاید هیچ‌وقت فرصت بیان شدن پیدا نکرده‌اند.</p><p>به باور من، روان‌شناسی فقط درباره اختلال‌ها و مشکلات نیست؛ درباره انسان است، درباره شناختن خود، فهمیدن احساسات، ترمیم رابطه با خویشتن و پیدا کردن راهی برای زندگی آگاهانه‌تر.</p><p>من هنوز در مسیر رشد هستم؛ هنوز یاد می‌گیرم، هنوز کشف می‌کنم و هنوز به نسخه‌های تازه‌تری از خودم نزدیک می‌شوم.</p></section><section lang="en"><p>I am Sara — thirty-four, carrying a bag full of memories, experiences, wounds, dreams, and many times of rising again…</p><p>To introduce myself in a few lines, I'd have to begin with a girl who had a childhood, but perhaps never quite had the chance to be a child the way she should have.</p><p>I have known love — all its beauty, and sometimes all its bitterness. I have known migration, and learned that you can stand in a crowd and still feel homesick and alone. I have known motherhood, and learned that while loving another, I must not forget myself.</p><p>I've walked paths that each took something from me and, in return, taught me something. I've known heartbreak, and learned that sometimes we lose not just a relationship, but the whole future we had imagined.</p><p>I've lived through lonely days no one could see from the outside — days I smiled, got things done and kept going, while a thousand unsaid words lived inside me.</p><p>And above all, I changed. I learned that my past is part of my story, but not my whole identity. I learned not to deny my wounds, to take my feelings seriously, and not to erase myself in order to be loved.</p><p>I believe behind every behaviour there is a feeling; behind every silence, a story; and behind every person, a world of experiences that may never have found a voice.</p><p>To me, psychology isn't only about disorders and problems. It's about people — knowing yourself, understanding your feelings, repairing your relationship with yourself, and finding a more conscious way to live.</p><p>I am still growing — still learning, still discovering, still moving towards newer versions of myself.</p></section></div></dialog>
+</body></html>
