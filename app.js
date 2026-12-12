@@ -101,6 +101,7 @@
   audio.addEventListener('pause', () => { player.classList.remove('is-playing'); paint(); });
   audio.addEventListener('ended', () => { audio.currentTime = 0; paint(); });
   ['timeupdate', 'loadedmetadata'].forEach(ev => audio.addEventListener(ev, paint));
+  paint();
   const seek = (p) => { if (audio.duration) { audio.currentTime = Math.min(Math.max(p, 0), 1) * audio.duration; paint(); } };
   wave.addEventListener('click', (e) => { const r = wave.getBoundingClientRect(); seek((e.clientX - r.left) / r.width); });
   wave.addEventListener('keydown', (e) => {
