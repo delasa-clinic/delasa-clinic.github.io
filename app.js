@@ -84,9 +84,30 @@
   addEventListener('pointerup', () => { down = false; tour.classList.remove('is-drag'); });
   tour.addEventListener('click', (e) => { if (moved) e.preventDefault(); }, true);
 
-  /* ---------- podcast teaser (until the audio file is uploaded) ---------- */
+  /* ---------- podcast player ---------- */
   const player = $('#player');
-  $('.player__btn', player).addEventListener('click', () => player.classList.toggle('is-playing'));
+  const audio = $('audio', player), wave = $('.player__wave', player);
+  const bars = $$('i', wave), timeEl = $('.player__time', player);
+  const fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const paint = () => {
+    const d = audio.duration || 0, p = d ? audio.currentTime / d : 0;
+    const k = Math.floor(p * bars.length);
+    bars.forEach((b, i) => { b.classList.toggle('is-played', i < k); b.classList.toggle('is-now', i === k && !audio.paused); });
+    wave.setAttribute('aria-valuenow', Math.round(p * 100));
+    timeEl.textContent = audio.paused && !audio.currentTime && d ? fmt(d) : fmt(audio.currentTime);
+  };
+  $('.player__btn', player).addEventListener('click', () => (audio.paused ? audio.play() : audio.pause()));
+  audio.addEventListener('play', () => player.classList.add('is-playing'));
+  audio.addEventListener('pause', () => { player.classList.remove('is-playing'); paint(); });
+  audio.addEventListener('ended', () => { audio.currentTime = 0; paint(); });
+  ['timeupdate', 'loadedmetadata'].forEach(ev => audio.addEventListener(ev, paint));
+  const seek = (p) => { if (audio.duration) { audio.currentTime = Math.min(Math.max(p, 0), 1) * audio.duration; paint(); } };
+  wave.addEventListener('click', (e) => { const r = wave.getBoundingClientRect(); seek((e.clientX - r.left) / r.width); });
+  wave.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { audio.currentTime += 10; paint(); }
+    if (e.key === 'ArrowLeft') { audio.currentTime -= 10; paint(); }
+    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); audio.paused ? audio.play() : audio.pause(); }
+  });
 
   /* ---------- presets from "request" links ---------- */
   $$('[data-preset]').forEach(a => a.addEventListener('click', () => {
