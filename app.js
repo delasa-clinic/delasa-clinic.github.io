@@ -21,8 +21,48 @@
   const nav = $('#nav');
   const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 30);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  $('#burger').addEventListener('click', () => nav.classList.toggle('is-open'));
-  $$('#navLinks a').forEach(a => a.addEventListener('click', () => nav.classList.remove('is-open')));
+
+  /* ---------- day / evening ---------- */
+  const setTime = (t) => { html.dataset.time = t; try { localStorage.setItem('delasa-time', t); } catch (e) {} };
+  let savedTime = null; try { savedTime = localStorage.getItem('delasa-time'); } catch (e) {}
+  setTime(new URLSearchParams(location.search).get('time') || savedTime || 'day');
+  $('#timeToggle').addEventListener('click', () => setTime(html.dataset.time === 'day' ? 'evening' : 'day'));
+
+  /* ---------- the walk: door, rooms, corridor light ---------- */
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const door = $('#door'), stage = $('.door__stage');
+  const rooms = $$('.room');
+  const rail = $('#rail'), railFill = $('#railFill'), railLinks = $$('#rail a');
+  const stops = $$('[data-room-id]');
+  const ease = (t) => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  let ticking = false;
+  const walk = () => {
+    ticking = false;
+    const vh = innerHeight;
+    // door: 0 = standing outside, 1 = through the arch
+    const r = door.getBoundingClientRect();
+    const p = Math.min(Math.max(-r.top / (r.height - vh), 0), 1);
+    stage.style.setProperty('--e', reduce ? 0 : ease(p).toFixed(4));
+    // rooms: you drift forward into each photo as you pass through
+    rooms.forEach(room => {
+      const b = room.getBoundingClientRect();
+      if (b.bottom < 0 || b.top > vh) return;
+      const q = Math.min(Math.max((vh - b.top) / (b.height + vh), 0), 1);
+      const scene = $('.scene', room);
+      if (scene && !reduce) scene.style.setProperty('--zoom', (1 + q * 0.16).toFixed(4));
+    });
+    // corridor light
+    const docH = document.documentElement.scrollHeight - vh;
+    railFill.style.setProperty('--rail', (scrollY / docH * 100).toFixed(2) + '%');
+    rail.classList.toggle('is-on', p > 0.95);
+    let here = 0;
+    stops.forEach((s, i) => { if (s.getBoundingClientRect().top < vh * 0.5) here = i; });
+    railLinks.forEach((a, i) => { a.classList.toggle('is-here', i === here); a.classList.toggle('is-past', i < here); });
+  };
+  const onWalk = () => { if (!ticking) { ticking = true; requestAnimationFrame(walk); } };
+  addEventListener('scroll', onWalk, { passive: true });
+  addEventListener('resize', onWalk);
+  walk();
 
   /* ---------- reveal on scroll ---------- */
   const io = new IntersectionObserver((entries) => {
@@ -67,22 +107,6 @@
       ? '<span class="fa">بستن</span><span class="en">Close the letter</span>'
       : '<span class="fa">ادامه دل‌نوشته</span><span class="en">Read the full letter</span>';
   });
-
-  /* ---------- drag-to-scroll tour ---------- */
-  const tour = $('#tour');
-  let down = false, startX = 0, startScroll = 0, moved = false;
-  tour.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse') return;
-    down = true; moved = false; startX = e.clientX; startScroll = tour.scrollLeft;
-  });
-  addEventListener('pointermove', (e) => {
-    if (!down) return;
-    const dx = e.clientX - startX;
-    if (Math.abs(dx) > 4) { moved = true; tour.classList.add('is-drag'); }
-    tour.scrollLeft = startScroll - dx;
-  });
-  addEventListener('pointerup', () => { down = false; tour.classList.remove('is-drag'); });
-  tour.addEventListener('click', (e) => { if (moved) e.preventDefault(); }, true);
 
   /* ---------- podcast player ---------- */
   const player = $('#player');
@@ -136,5 +160,5 @@
     $('#formDone').hidden = false;
   });
 
-  $('#year').textContent = new Date().getFullYear();
+  ($('#year') || {}).textContent = new Date().getFullYear();
 })();

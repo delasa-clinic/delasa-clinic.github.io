@@ -1,0 +1,287 @@
+/* ==========================================================
+   Del Asa — "walk-in" layer
+   Base: the clinic's LIT plaster (sampled where the light hits),
+   lamp light, the black wall band and walnut; coral & sage from
+   the logo as living accents.
+   ========================================================== */
+:root{
+  --plaster:#F9F5EA;     /* lit plaster, brightest walls */
+  --plaster-2:#EFE6D6;   /* plaster near the lights */
+  --plaster-3:#E4D9C7;   /* lit plaster, mid */
+  --lamp:#FCF6DF;        /* lamp halo */
+  --lamp-warm:#FFDDA6;   /* LED strip colour on the walls */
+  --walnut:#8B532E;
+  --band:#1F1C19;
+  --shadow-warm:#9F8669;
+
+  --cream:var(--plaster);
+  --cream-2:#F6EDE0;
+  --panel:rgba(252,248,240,.86);
+  --panel-line:rgba(255,255,255,.7);
+  --veil:linear-gradient(180deg,rgba(249,245,234,.0) 0%,rgba(249,245,234,.08) 55%,rgba(249,245,234,.35) 100%);
+  --photo-filter:none;
+  --lamp-o:.35;
+}
+html[data-time="evening"]{
+  --ink:#F7EEDF;
+  --ink-soft:#D8C8B2;
+  --cream:#2A221D;
+  --cream-2:#352B24;
+  --plaster:#231C18;
+  --plaster-2:#2C231E;
+  --plaster-3:#3A2F28;
+  --panel:rgba(36,28,23,.78);
+  --panel-line:rgba(255,221,166,.18);
+  --clay-deep:#F0A487;
+  --veil:linear-gradient(180deg,rgba(20,15,12,.25),rgba(20,15,12,.45));
+  --photo-filter:brightness(.58) saturate(1.08) sepia(.12);
+  --lamp-o:1;
+}
+body{background:var(--plaster);transition:background .8s var(--ease),color .8s}
+html[data-time="evening"] .grain{opacity:.12;mix-blend-mode:screen}
+
+/* ---------- nav (floats over the rooms) ---------- */
+.nav{padding-block:14px}
+.nav.is-scrolled{background:var(--panel);box-shadow:0 1px 0 var(--panel-line)}
+html[data-time="evening"] .nav__brand,html[data-time="evening"] .lang{color:var(--ink)}
+html[data-time="evening"] .lang{border-color:rgba(255,221,166,.3)}
+.timeswitch{
+  display:flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 12px;border-radius:999px;
+  border:1px solid rgba(47,64,56,.2);font-size:.82rem;transition:all .4s var(--ease);
+}
+.timeswitch svg{width:18px;height:18px;fill:currentColor;stroke:currentColor}
+.timeswitch .i-moon,.timeswitch .t-eve{display:none}
+html[data-time="evening"] .timeswitch .i-sun,html[data-time="evening"] .timeswitch .t-day{display:none}
+html[data-time="evening"][data-lang="fa"] .timeswitch .t-eve.fa,
+html[data-time="evening"][data-lang="en"] .timeswitch .t-eve.en{display:inline}
+html[data-time="evening"] .timeswitch .i-moon{display:block}
+html[data-time="evening"] .timeswitch{border-color:rgba(255,221,166,.35);color:var(--lamp-warm);box-shadow:0 0 18px rgba(255,221,166,.25)}
+.timeswitch:hover{border-color:var(--clay)}
+
+/* ---------- corridor light: the room map ---------- */
+.rail{
+  position:fixed;inset-inline-end:22px;top:50%;transform:translateY(-50%);z-index:40;
+  display:flex;flex-direction:column;gap:22px;padding:10px 0;
+  opacity:0;pointer-events:none;transition:opacity .6s;
+}
+.rail.is-on{opacity:1;pointer-events:auto}
+.rail__track{position:absolute;inset-inline-end:5px;top:0;bottom:0;width:2px;background:rgba(31,28,25,.18);border-radius:2px}
+.rail__fill{position:absolute;inset-inline:0;top:0;height:var(--rail,0%);background:var(--lamp-warm);border-radius:2px;
+  box-shadow:0 0 8px var(--lamp-warm),0 0 20px rgba(255,200,130,.8)}
+.rail a{position:relative;display:flex;align-items:center;gap:10px;flex-direction:row-reverse;text-decoration:none;font-size:.78rem;color:var(--ink)}
+.rail a i{width:12px;height:12px;border-radius:50%;background:var(--plaster);border:2px solid rgba(31,28,25,.35);flex:none;transition:all .4s var(--ease);position:relative;z-index:1}
+.rail a span{opacity:0;transform:translateX(calc(var(--dir,1) * 8px));transition:all .35s var(--ease);white-space:nowrap;
+  background:var(--panel);backdrop-filter:blur(10px);padding:.25em .8em;border-radius:999px;box-shadow:0 6px 18px -10px rgba(0,0,0,.3)}
+html[dir="rtl"] .rail a span{--dir:-1}
+.rail:hover a span,.rail a.is-here span{opacity:1;transform:none}
+.rail a.is-here i,.rail a.is-past i{background:var(--lamp-warm);border-color:var(--lamp-warm);box-shadow:0 0 10px var(--lamp-warm),0 0 22px rgba(255,200,130,.7)}
+
+/* ---------- THE DOOR ---------- */
+.door{height:270vh;position:relative;padding:0}
+.door__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--e:0}
+.door__wall{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(60% 40% at 50% 0%,rgba(255,236,200,.65),transparent 70%),
+    linear-gradient(180deg,var(--plaster) 0%,var(--plaster-2) 64%,var(--plaster-3) 64.4%,var(--plaster-3) 100%);
+}
+/* recessed ceiling downlights washing the plaster */
+.downlight{position:absolute;top:-4vh;left:var(--x);width:34vw;height:70vh;transform:translateX(-50%);
+  background:radial-gradient(50% 55% at 50% 0%,rgba(255,234,196,.75),rgba(255,234,196,.18) 55%,transparent 75%);
+  filter:blur(6px);pointer-events:none}
+.downlight::before{content:"";position:absolute;left:50%;top:4vh;width:16px;height:6px;border-radius:50%;transform:translateX(-50%);
+  background:#fff;box-shadow:0 0 10px #fff,0 0 24px var(--lamp-warm)}
+.door__band{position:absolute;inset-inline:0;top:64%;height:4px;background:var(--band);box-shadow:0 2px 0 rgba(255,255,255,.25)}
+
+.door__arch{
+  --w0:min(34vw,400px);--h0:min(70vh,600px);
+  position:absolute;left:50%;bottom:calc(10vh * (1 - var(--e)));
+  width:calc(var(--w0) + (100vw - var(--w0)) * var(--e));
+  height:calc(var(--h0) + (100vh - var(--h0)) * var(--e));
+  transform:translateX(-50%);
+  border-radius:calc(var(--w0) / 2 * (1 - var(--e))) calc(var(--w0) / 2 * (1 - var(--e))) calc(14px * (1 - var(--e))) calc(14px * (1 - var(--e)));
+  overflow:hidden;z-index:2;
+  box-shadow:
+    0 0 0 3px rgba(255,233,194,calc(1 - var(--e))),
+    0 0 26px 6px rgba(255,214,150,calc(.7 * (1 - var(--e)))),
+    0 0 90px 20px rgba(255,214,150,calc(.35 * (1 - var(--e)))),
+    0 50px 80px -30px rgba(60,40,20,calc(.5 * (1 - var(--e))));
+  animation:lightson 2.4s .3s both;
+}
+@keyframes lightson{
+  0%{filter:brightness(.55) saturate(.8)}
+  8%{filter:brightness(1.05)} 12%{filter:brightness(.6)} 20%{filter:brightness(1.08)} 26%{filter:brightness(.8)}
+  40%,100%{filter:none}
+}
+.door__scene{position:absolute;inset:0}
+.door__scene img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.18 - .18 * var(--e)));filter:var(--photo-filter);transition:filter .8s}
+.door__welcome{
+  position:absolute;inset:auto 0 12vh 0;text-align:center;color:#fff;padding:0 24px;
+  opacity:calc((var(--e) - .78) * 5);transform:translateY(calc((1 - var(--e)) * 40px));
+  text-shadow:0 2px 24px rgba(40,25,10,.55);
+}
+.door__welcome-t{font-size:clamp(2.2rem,6vw,4.6rem);font-weight:200;line-height:1.2}
+html[data-lang="en"] .door__welcome-t{font-family:var(--serif);font-style:italic}
+.door__welcome p:last-child{font-size:clamp(1rem,1.6vw,1.25rem);margin-top:.4em}
+
+.door__words{position:absolute;top:30%;z-index:1;opacity:calc(1 - var(--e) * 2.6);transform:translateX(calc(var(--side) * var(--e) * 12vw))}
+.door__words--a{inset-inline-start:var(--pad);--side:1}
+.door__words--b{inset-inline-end:var(--pad);--side:-1;text-align:end}
+html[dir="rtl"] .door__words--a{--side:-1} html[dir="rtl"] .door__words--b{--side:1}
+.door__words--b .door__sub{margin-top:1rem;color:var(--ink-soft);font-size:clamp(1rem,1.4vw,1.2rem)}
+.door__title{font-weight:200;font-size:clamp(2.6rem,7vw,6.6rem);line-height:1.1;color:var(--ink)}
+html[data-lang="en"] .door__title{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+.door__title em{color:var(--clay-deep)}
+.door__words--b .door__title{color:var(--clay-deep)}
+.door__cue{position:absolute;bottom:2.4vh;left:50%;transform:translateX(-50%);z-index:3;font-size:.78rem;color:var(--ink-soft);
+  display:flex;flex-direction:column;align-items:center;gap:8px;opacity:calc(1 - var(--e) * 5);white-space:nowrap}
+.door__cue i{width:1px;height:34px;background:linear-gradient(var(--ink-soft),transparent);animation:cue 2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- ROOMS ---------- */
+.room{position:relative;padding:0}
+.room__bg{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;z-index:0}
+.scene{position:absolute;left:50%;top:50%;width:max(100vw,100vh);aspect-ratio:1;
+  transform:translate(-50%,-50%) scale(var(--zoom,1));transition:transform .2s linear}
+.scene--tall{aspect-ratio:1024/1280;width:max(100vw,80vh)}
+.scene img{width:100%;height:100%;object-fit:cover;filter:var(--photo-filter);transition:filter .8s}
+.room__veil{position:absolute;inset:0;background:var(--veil);transition:background .8s}
+/* the black wall band, at the same height in every room */
+.room__bg::after{content:"";position:absolute;inset-inline:0;top:64%;height:3px;background:var(--band);opacity:.0}
+
+/* the lamp in the conversation room */
+.lamp{position:absolute;left:var(--lx);top:var(--ly);width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,246,220,.95) 0%,rgba(255,221,166,.55) 22%,rgba(255,200,130,.18) 48%,transparent 70%);
+  opacity:var(--lamp-o);mix-blend-mode:screen;transition:opacity 1s;animation:breathe-lamp 6s ease-in-out infinite}
+@keyframes breathe-lamp{50%{transform:translate(-50%,-50%) scale(1.08)}}
+
+.room__content{position:relative;z-index:1;margin-top:-100vh;margin-top:-100svh;padding:22vh var(--pad) 26vh;
+  display:flex;flex-direction:column;gap:42vh}
+.plaque{
+  position:sticky;top:84px;align-self:flex-start;z-index:2;margin-bottom:-40vh;
+  display:inline-flex;align-items:center;gap:12px;padding:.5em 1.1em .5em .6em;border-radius:999px;
+  background:var(--panel);backdrop-filter:blur(14px);border:1px solid var(--panel-line);font-size:.85rem;
+  box-shadow:0 10px 30px -16px rgba(0,0,0,.35);
+}
+.plaque b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--band);color:var(--lamp-warm);font-weight:400;font-size:.8rem;
+  box-shadow:0 0 0 2px var(--plaster),0 0 14px rgba(255,214,150,.5)}
+.plaque--dark{position:relative;top:0;margin:0 0 36px}
+
+/* cushions: soft panels resting in the room */
+.cushion{
+  background:var(--panel);backdrop-filter:blur(20px) saturate(1.15);-webkit-backdrop-filter:blur(20px) saturate(1.15);
+  border:1px solid var(--panel-line);border-radius:40px;padding:clamp(26px,4vw,60px);
+  box-shadow:0 40px 90px -50px rgba(40,25,10,.55),inset 0 1px 0 rgba(255,255,255,.6);
+  width:min(100%,1100px);transition:background .8s,border-color .8s;
+}
+.cushion--center{align-self:center;text-align:center;max-width:720px;display:flex;flex-direction:column;align-items:center}
+.cushion--center .eyebrow{justify-content:center}
+.cushion--center .h2{max-width:none}
+.cushion--wide{align-self:center}
+.cushion--side{align-self:flex-start;max-width:720px}
+.cushion--quote{align-self:center;max-width:860px;padding:clamp(20px,3vw,40px) clamp(24px,5vw,70px)}
+.cushion--quote .bigquote{margin:0 auto}
+.cushion--letter{align-self:flex-end;max-width:780px}
+.cushion--join{align-self:center;padding:0;overflow:hidden;background:none;border:0;backdrop-filter:none}
+
+/* re-tune old components inside cushions */
+.cushion .breath{margin:40px 0 24px}
+.cushion .breath__ring{border-color:rgba(229,132,106,.45)}
+.cushion .breathe__note{color:var(--ink-soft)}
+.cushion .feel{margin-top:28px}
+.cushion .panel{background:rgba(255,255,255,.5);grid-template-columns:1fr;padding:clamp(18px,3vw,34px)}
+html[data-time="evening"] .cushion .panel{background:rgba(255,255,255,.05)}
+.cushion .pillars__row{margin-top:30px}
+.cushion .pillar__arch{aspect-ratio:4/3.4}
+.cushion .diff__list{margin-top:24px}
+.cushion .modes{margin-top:30px}
+.cushion .mode{min-height:0;background:rgba(255,255,255,.5)}
+html[data-time="evening"] .cushion .mode:not(.mode--online),html[data-time="evening"] .cushion .card:not(.card--podcast){background:rgba(255,255,255,.06)}
+.cushion .mode img{height:200px}
+.cushion .mode__globe{height:200px}
+.cushion .openheart{border:0;background:linear-gradient(120deg,rgba(243,217,203,.8),rgba(255,255,255,.3))}
+html[data-time="evening"] .cushion .openheart{background:linear-gradient(120deg,rgba(229,132,106,.18),rgba(255,255,255,.04))}
+.cushion .gather__grid{margin-top:30px}
+.cushion .card{background:rgba(255,255,255,.55)}
+.cushion .form{background:rgba(255,255,255,.7);box-shadow:0 30px 60px -40px rgba(40,25,10,.5)}
+html[data-time="evening"] .cushion .form{background:rgba(255,255,255,.06)}
+html[data-time="evening"] .field input,html[data-time="evening"] .field select,html[data-time="evening"] .field textarea{border-color:rgba(255,255,255,.25)}
+html[data-time="evening"] .field select option{background:#2A221D}
+.cushion .crisis{margin-top:30px}
+.cushion--join .join__inner{border-radius:40px}
+.cushion .topics li{background:rgba(255,255,255,.55)}
+html[data-time="evening"] .cushion .topics li,html[data-time="evening"] .chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
+
+/* Sara's letter */
+.sara__head{display:flex;gap:20px;align-items:flex-start;margin-bottom:10px}
+.sara__head img{width:64px;flex:none;margin-top:6px}
+.sara__head .h2{font-size:clamp(1.5rem,2.6vw,2.3rem)}
+.sara__sig{margin-top:10px;color:var(--clay-deep);font-size:.95rem}
+#room-sara .child-note{align-self:flex-start;margin:0;width:min(100%,820px);background:var(--panel);backdrop-filter:blur(20px);
+  box-shadow:0 40px 90px -50px rgba(40,25,10,.55)}
+#room-sara .child-note::before{border-color:rgba(255,214,150,.9);box-shadow:0 0 14px rgba(255,214,150,.8),inset 0 0 14px rgba(255,214,150,.4)}
+
+/* ---------- the wall of minds: plaster, band, a lit shelf ---------- */
+.plasterroom{
+  background:
+    radial-gradient(40% 30% at 20% 0%,rgba(255,234,196,.55),transparent 70%),
+    radial-gradient(40% 30% at 80% 0%,rgba(255,234,196,.55),transparent 70%),
+    linear-gradient(var(--plaster),var(--plaster-2));
+}
+.shelfwall{position:relative;padding:20px 0 70px}
+.shelfwall__band{position:absolute;inset-inline:calc(-1 * var(--pad));top:50%;height:4px;background:var(--band)}
+.shelfwall .wall__frames{position:relative}
+.shelf{position:absolute;inset-inline:calc(-1 * var(--pad) / 2);bottom:30px;height:14px;border-radius:3px;
+  background:linear-gradient(var(--walnut),#6E3F22);
+  box-shadow:0 12px 30px 4px rgba(255,214,150,.65),0 28px 60px 10px rgba(255,214,150,.35)}
+html[data-time="evening"] .frame{box-shadow:0 0 0 1px rgba(255,221,166,.15),0 30px 50px -28px #000,0 0 40px -10px rgba(255,214,150,.35)}
+
+/* ---------- exit ---------- */
+.exit{text-align:center;padding:16vh var(--pad) 12vh;background:linear-gradient(var(--plaster-2),var(--plaster))}
+.exit__arch{width:min(70vw,300px);aspect-ratio:3/4;margin:0 auto 34px;border-radius:999px 999px 14px 14px;overflow:hidden;
+  box-shadow:0 0 0 3px #FFE9C2,0 0 26px 6px rgba(255,214,150,.7),0 0 90px 20px rgba(255,214,150,.35)}
+.exit__arch img{width:100%;height:100%;object-fit:cover;filter:var(--photo-filter)}
+.exit__t{font-size:clamp(1.6rem,3.6vw,2.8rem);font-weight:200}
+html[data-lang="en"] .exit__t{font-family:var(--serif);font-style:italic}
+.foot{background:var(--plaster)}
+.foot__top{border-bottom-color:var(--band)}
+html[data-time="evening"] .foot__logo{filter:brightness(1.6) saturate(.9)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){ .rail{display:none} .nav__links{display:none} }
+@media (max-width:820px){
+  .door__arch{--w0:66vw;--h0:52vh;bottom:calc(8vh * (1 - var(--e)))}
+  .door__words{top:12vh;inset-inline:var(--pad);text-align:center}
+  .door__words--a .eyebrow{justify-content:center}
+  .door__words--b{top:calc(12vh + 4.6rem + 3vw)}
+  .door__words--b .door__sub{display:none}
+  .door__title{font-size:clamp(2.2rem,10vw,3.4rem)}
+  .room__content{gap:30vh;padding:18vh 14px 20vh}
+  .cushion{border-radius:28px;padding:24px 20px}
+  .plaque{top:70px}
+  .timeswitch__l{display:none} .timeswitch{padding:0 12px}
+  .sara__head img{width:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .door{height:100vh}
+  .door__stage{--e:0 !important}
+  .door__welcome{display:none}
+  .lamp{animation:none}
+}
+/* keep the words beside the door, never over it */
+.door__words{max-width:calc(50vw - min(34vw,400px) / 2 - var(--pad) - 24px)}
+html[data-lang="en"] .door__title{font-size:clamp(2.2rem,5.4vw,5.2rem)}
+@media (max-width:820px){.door__words{max-width:none}}
+/* keep the coloured cards coloured inside cushions */
+.cushion .mode.mode--online{background:linear-gradient(160deg,#5E9A76,var(--sage-deep))}
+.cushion .card.card--podcast{background:linear-gradient(150deg,#EE9A7E,var(--clay-deep))}
+html[data-time="evening"] .cushion .card.card--podcast{background:linear-gradient(150deg,#D9775B,#9E4630)}
+/* step into each room first; the cushion rises after you've looked around */
+.room__content{padding-top:72vh}
+.door__arch{animation-name:lightson}
+@keyframes lightson{0%{filter:brightness(.75)}8%{filter:brightness(1.05)}12%{filter:brightness(.8)}20%{filter:brightness(1.06)}26%{filter:brightness(.9)}40%,100%{filter:none}}
+@media (max-width:820px){.room__content{padding-top:60vh}}
+/* podcast player: waveform gets its own row so every bar has room */
+.player{flex-wrap:wrap;row-gap:14px}
+.player__wave{order:-1;flex:1 1 100%;gap:2px}
+.player__wave i{min-width:2px}
