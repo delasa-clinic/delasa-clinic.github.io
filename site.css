@@ -490,3 +490,63 @@ html[data-light=dusk] footer .brand-word{filter:brightness(0) invert(92%) sepia(
 html[data-light=dusk] #letter{background-color:#132a33}
 html[data-light=dusk] dialog::backdrop{background:#050d10cc}
 :is(.care,.visit,.minds,footer,.facts,.studio,.pod-section,.visit-info,.founder,.topic-art){transition:background-color .42s ease,color .3s ease}
+
+/* Psychologist cards link to their pages */
+.mind>a{display:block;height:100%;color:inherit}
+.mind>a:hover .mind-frame{transform:translateY(-3px);box-shadow:0 20px 32px -18px #24302899,0 2px 4px #24302824}
+.mind-blurb{display:block;margin:10px auto 0;max-width:30ch;color:var(--muted);font-size:.92rem;line-height:1.7}
+.mind-more{display:inline-flex;align-items:center;gap:6px;margin-block-start:10px;color:var(--cedar);font-size:.88rem;font-weight:600}
+.mind-more .icon{width:15px;height:15px;transition:transform .2s}
+/* The arrow icon points right: flip it to point forward in Persian, and backward on the English back link. */
+html[dir=rtl] .mind-more .icon,html[dir=ltr] .tour-link .back{transform:scaleX(-1)}
+.mind>a:hover .mind-more .icon{transform:translateX(3px)}
+html[dir=rtl] .mind>a:hover .mind-more .icon{transform:scaleX(-1) translateX(3px)}
+
+/* Psychologist pages */
+.mind-page .cover-rail{color:var(--room-ink);background-color:var(--room-wall)}
+.mp-hero{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(2rem,6vw,6.5rem);align-items:center;padding-block:clamp(3rem,6vw,6rem)}
+.mp-portrait{transform:rotate(-1.2deg)}
+.mp-portrait img{width:100%;height:auto;aspect-ratio:454/582;object-fit:cover;border:clamp(10px,1.3vw,16px) solid #f8efd9;filter:saturate(.85)}
+.mp-text h1{font-size:clamp(3.4rem,5.6vw,6rem);margin-block:12px 6px}
+.mp-role{color:var(--muted);font-size:1.02rem;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.mp-years{color:var(--cedar);font-weight:600;font-variant-numeric:tabular-nums}
+.mp-intro{margin-block-start:22px;border-block-start:1px solid var(--rule);padding-block-start:22px;max-width:62ch}
+.mp-intro p{color:var(--muted);font-size:1.07rem;line-height:2}
+html[lang=en] .mp-intro p{line-height:1.75}
+.mp-intro p+p{margin-block-start:1em}
+.mp-quotes{background:#e9e9d8 url("assets/paper-grain.png");border-block:1px solid #d5dac6;padding-block:clamp(3.4rem,6vw,6rem)}
+.mp-quote-list{display:grid;gap:clamp(2rem,4vw,3.4rem);margin-block-start:clamp(1.4rem,3vw,2.4rem)}
+.mp-quote{max-width:min(100%,780px);position:relative;padding-inline-start:clamp(18px,2.4vw,32px);border-inline-start:2px solid var(--cedar)}
+.mp-quote:nth-child(even){margin-inline-start:auto}
+.mp-quote blockquote{margin:0;max-width:none;font-size:clamp(1.9rem,3vw,3rem);line-height:1.38;color:var(--ink)}
+html[lang=en] .mp-quote blockquote{line-height:1.2}
+.mp-quote figcaption{margin-block-start:12px;color:var(--muted);font-size:.92rem}
+html[lang=en] .mp-quote figcaption{font-style:italic}
+.mp-note{margin-block-start:clamp(2rem,4vw,3rem);color:var(--muted);font-size:.85rem}
+.mp-ideas{padding-block:clamp(3.4rem,6vw,6rem) clamp(2rem,4vw,3rem)}
+.idea-list{list-style:none;margin:clamp(1.4rem,3vw,2.2rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,2rem)}
+.idea-list li{border-block-start:2px solid var(--ink);padding-block-start:16px}
+.idea-list h3{font-family:var(--display);font-weight:500;font-size:1.7rem;line-height:1.3;margin:0 0 8px}
+html[lang=en] .idea-list h3{font-weight:400}
+.idea-list p{color:var(--muted);line-height:1.85}
+.mp-pager{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-block:clamp(1.6rem,4vw,3rem) clamp(3rem,6vw,5rem)}
+.mp-pager a{display:grid;gap:2px;padding:18px 22px;border:1px solid var(--rule);border-radius:4px;transition:background .2s,border-color .2s}
+.mp-pager a:hover{background:#00000008;border-color:var(--cedar)}
+.mp-pager .next{text-align:end}
+.mp-pager small{color:var(--muted);font-size:.85rem}
+.mp-pager strong{font-family:var(--display);font-weight:500;font-size:1.6rem;line-height:1.3}
+html[data-light=dusk] .mp-quotes{background-color:var(--band);border-color:var(--rule)}
+html[data-light=dusk] .idea-list li{border-color:var(--room-gold)}
+html[data-light=dusk] .mp-pager a:hover{background:#ffffff0a}
+html[data-light=dusk] .mp-portrait{background:#3a3129;box-shadow:0 0 0 1px #ffffff14,0 16px 30px -16px #000c}
+@media(max-width:780px){
+  .mp-hero{grid-template-columns:1fr;gap:28px}
+  .mp-portrait{width:min(62%,300px);justify-self:center}
+  .idea-list{grid-template-columns:1fr}
+  .mind-blurb{font-size:.86rem}
+}
+@media(max-width:550px){
+  .mind-blurb{display:none}.mind-more{font-size:.8rem}
+  .mp-pager{grid-template-columns:1fr}.mp-pager .next{text-align:start}
+  .mp-quote blockquote{font-size:1.75rem}
+}
