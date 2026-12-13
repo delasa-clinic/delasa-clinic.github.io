@@ -435,3 +435,58 @@ html[lang=en] .mind strong{font-weight:400;font-size:1.55rem;letter-spacing:-.01
 @media(max-width:780px){.minds-head{grid-template-columns:1fr;gap:4px}.minds-head .body-copy{padding:0}}
 @media(max-width:550px){.minds{padding-block:48px}.mind-grid{grid-template-columns:repeat(2,1fr);gap:26px 16px}.mind-frame{padding:4px}.mind strong{font-size:1.2rem}html[lang=en] .mind strong{font-size:1.3rem}.mind small{font-size:.8rem}}
 @media(prefers-reduced-motion:reduce){.mind:hover .mind-frame{transform:none}}
+
+/* Dusk across the whole page: the room's night palette carried below the cover. */
+html[data-light=dusk]{
+  --paper:#10232b;--ink:#f1e8d2;--muted:#b7c2ba;--cedar:#eeb983;--rule:#ffffff1f;
+  --band:#163039;--band-2:#1a2e33;--sage:#b9d3b8;color-scheme:dark
+}
+html[data-light=dusk] body{background:var(--paper)}
+html[data-light=dusk] :is(.care,.visit,.minds,footer){background:var(--paper)}
+html[data-light=dusk] .button,html[data-light=dusk] .play-pause,html[data-light=dusk] .visit-tabs button[aria-pressed=true]{background:var(--room-button);color:var(--room-button-ink)}
+html[data-light=dusk] .button:hover{background:var(--ink);color:var(--paper)}
+html[data-light=dusk] .text-button{color:var(--ink);text-decoration-color:#ffffff55}
+html[data-light=dusk] .text-button:hover{text-decoration-color:var(--room-gold)}
+/* Facts band */
+html[data-light=dusk] .facts{background-color:var(--band);color:var(--ink);border-color:var(--rule)}
+html[data-light=dusk] .fact small{color:var(--muted)}
+html[data-light=dusk] .fact-icon{color:var(--room-gold)}
+html[data-light=dusk] .fact+.fact{border-inline-start-color:#ffffff26}
+/* Care topics */
+html[data-light=dusk] .topics{border-block-start-color:#ffffff40}
+html[data-light=dusk] .topic summary .icon{border-color:#ffffff40}
+html[data-light=dusk] .topic[open] summary .icon{background:#ffffff14}
+html[data-light=dusk] .topic-art{background:#1f3d3a;color:var(--sage)}
+html[data-light=dusk] .topics details:nth-child(even) .topic-art{background:#3a2a24;color:#f0b58e}
+/* The space */
+html[data-light=dusk] .studio{background-color:var(--band);border-color:var(--rule)}
+html[data-light=dusk] .studio .kicker{color:var(--cedar)}
+html[data-light=dusk] .studio h2 em{color:var(--sage)}
+html[data-light=dusk] .studio .body-copy{color:var(--muted)}
+html[data-light=dusk] .room-thumb{color:#c9d1c8}
+html[data-light=dusk] .room-thumb[aria-pressed=true]{background:#ffffff12;border-color:#ffffff50;color:var(--ink)}
+html[data-light=dusk] .room-picture{box-shadow:2px 12px 26px #0008}
+html[data-light=dusk] .room-picture figcaption{color:#243e30}
+/* Psychologists */
+html[data-light=dusk] .mind-frame{background:#3a3129;box-shadow:0 0 0 1px #ffffff14,0 16px 30px -16px #000c}
+html[data-light=dusk] .mind:hover .mind-frame{box-shadow:0 0 0 1px #ffffff24,0 22px 34px -16px #000e}
+/* Founder: the letter stays paper, like a lamp-lit page */
+html[data-light=dusk] .founder{background-color:#0b1a20}
+html[data-light=dusk] .letter-card{--cedar:#98472f;--ink:#243e30;--muted:#515d50;color:#243e30;box-shadow:0 18px 40px #000a}
+html[data-light=dusk] .letter-card .text-button{color:#253f32;text-decoration-color:#9caa98}
+/* Podcast */
+html[data-light=dusk] .pod-section{background-color:var(--band-2);border-color:var(--rule)}
+html[data-light=dusk] .record-sleeve{box-shadow:2px 8px 14px #0009}
+html[data-light=dusk] .player{border-color:#ffffff2e}
+html[data-light=dusk] .wave-ink{background:linear-gradient(to right,var(--room-gold) 0 var(--played),#7f8f88 var(--played) 100%)}
+html[data-light=dusk] .playhead{background:var(--room-gold)}
+html[data-light=dusk] .player-time,html[data-light=dusk] .player-time #elapsed,html[data-light=dusk] #duration{color:var(--muted)}
+/* Visit */
+html[data-light=dusk] .visit-info{background:var(--band);border-color:var(--rule);box-shadow:3px 4px 0 #0a181d}
+html[data-light=dusk] .visit-tabs button[aria-pressed=false]{border-color:#ffffff40}
+html[data-light=dusk] #open-heart{border-block-start-color:var(--rule)}
+/* Footer logo and dialogs */
+html[data-light=dusk] footer .brand-word{filter:brightness(0) invert(92%) sepia(14%) saturate(373%)}
+html[data-light=dusk] #letter{background-color:#132a33}
+html[data-light=dusk] dialog::backdrop{background:#050d10cc}
+:is(.care,.visit,.minds,footer,.facts,.studio,.pod-section,.visit-info,.founder,.topic-art){transition:background-color .42s ease,color .3s ease}
