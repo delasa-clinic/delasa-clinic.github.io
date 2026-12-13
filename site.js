@@ -165,10 +165,7 @@ function showReducedFee() { openHeart.open = true; }
 $('a[href="#open-heart"]').addEventListener('click', showReducedFee);
 if (location.hash === '#open-heart') showReducedFee();
 
-const letter = $('#letter');
-$('#read-letter').addEventListener('click', () => { letter.showModal(); letter.scrollTop = 0; });
-$('#close-letter').addEventListener('click', () => letter.close());
-for (const dialog of [letter, viewer]) {
+for (const dialog of [viewer]) {
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;
     const rect = dialog.getBoundingClientRect();
