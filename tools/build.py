@@ -4,6 +4,7 @@
   tools/minds_content.py      -> minds/<key>.html  + the psychologist cards on index.html
   tools/content/sara.md       -> sara.html
   tools/content/blog/*.md     -> blog/index.html, blog/<slug>.html + the latest-articles strip on index.html
+  tools/content/podcast/*.md  -> podcast/index.html + the podcast section (player and episode list) on index.html
 
 Run from anywhere:  python3 tools/build.py
 See tools/README.md for the article format.
@@ -18,7 +19,7 @@ TOOLS = SITE / 'tools'
 sys.path.insert(0, str(TOOLS))
 from minds_content import MINDS  # noqa: E402
 
-VERSION = '7'  # bump to bust browser caches of site.css / site.js / page.js
+VERSION = '8'  # bump to bust browser caches of site.css / site.js / page.js
 FA_DIGITS = str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹')
 FA_MONTHS = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند']
 EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -285,6 +286,87 @@ def home_teaser(posts):
             f'<ul class="post-grid" role="list">{cards}</ul></div></section><!--/blog-teaser-->')
 
 
+# ---------- podcast ----------
+PLAY_ICONS = ('<svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>'
+              '<svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>')
+
+
+def ep_label(ep):
+    n = int(ep['number'])
+    return f'قسمت {fa_num(n)}', f'Episode {n}'
+
+
+def ep_num(ep):
+    n = int(ep['number'])
+    return bi(fa_num(n), f'{n:02}')
+
+
+def ep_meta(ep):
+    sep = '<span class="sep" aria-hidden="true"></span>'
+    length = f'{sep}<span dir="ltr">{e(ep["length"])}</span>' if ep.get('length') else ''
+    return f'{date_bi(ep["date"])}{length}'
+
+
+def ep_player(ep, prefix):
+    """A self-contained player for the podcast page (page.js drives it)."""
+    fa, en = ep_label(ep)
+    return (f'<div class="player ep-player" hidden><audio preload="none" src="{prefix}assets/{ep["audio"]}"></audio>'
+            f'<button class="play-pause" aria-label="پخش {fa}" data-label-fa="پخش {fa}" data-label-en="Play {en}">{PLAY_ICONS}</button>'
+            f'<div class="wave-track"><div class="wave-ink" aria-hidden="true"></div><i class="playhead" aria-hidden="true"></i>'
+            f'<input class="seek" dir="ltr" type="range" min="0" max="100" step="0.1" value="0" aria-label="موقعیت پخش" data-label-fa="موقعیت پخش" data-label-en="Playback position"></div>'
+            f'<div class="player-time" dir="ltr"><output class="elapsed">0:00</output><span aria-hidden="true"> / </span><span class="duration">{e(ep.get("length", ""))}</span></div></div>'
+            f'<p class="ep-fallback"><a href="{prefix}assets/{ep["audio"]}">{bi("گوش دادن به فایل صوتی", "Listen to the audio file")}</a></p>')
+
+
+def podcast_page(episodes):
+    cards = []
+    for ep in episodes:
+        fa, en = ep_label(ep)
+        notes = f'<div class="prose ep-notes">{body_bi(ep)}</div>' if ep['body_fa'] else ''
+        cards.append(
+            f'<li class="ep-card" id="episode-{int(ep["number"])}"><span class="ep-card-num" aria-hidden="true">{ep_num(ep)}</span>'
+            f'<div class="ep-card-body"><p class="post-meta">{bi(fa, en)}<span class="sep" aria-hidden="true"></span>{ep_meta(ep)}</p>'
+            f'<h2>{bi(ep["title_fa"], ep["title_en"])}</h2><p class="ep-summary">{bi(ep["summary_fa"], ep["summary_en"])}</p>'
+            f'{notes}{ep_player(ep, "../")}</div></li>')
+    count = len(episodes)
+    main = f'''<section class="blog-head pod-head wrap">
+<p class="kicker">{bi('پادکست دل‌آسا', 'The Del Asa podcast')}</p>
+<h1>{bi('صدای', 'The voice')}<br><em>{bi('دل‌آسا.', 'of Del Asa.')}</em></h1>
+<p class="body-copy">{bi('گفت‌وگوهایی دربارهٔ احساسات، رابطه‌ها، مهاجرت و بازگشت به خود؛ بیرون از اتاق درمان.', 'Conversations about feelings, relationships, migration and finding your way back to yourself — beyond the therapy room.')}</p>
+<p class="episode-info"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg>{bi(f'{fa_num(count)} قسمت · به زبان فارسی', f'{count} episode{"s" if count != 1 else ""} · In Persian')}</p>
+</section>
+<section class="wrap pod-list"><ol class="ep-cards" role="list">{"".join(cards)}</ol></section>'''
+    return shell('../', ('پادکست | دل‌آسا', 'Podcast | Del Asa'), 'پادکست دل‌آسا: گفت‌وگوهایی دربارهٔ احساسات، رابطه‌ها، مهاجرت و بازگشت به خود.',
+                 ('../index.html#podcast', 'صفحهٔ اصلی', 'Home'), main, 'podcast-page', current='index.html#podcast')
+
+
+def home_podcast(episodes):
+    latest = episodes[0]
+    rows = []
+    for i, ep in enumerate(episodes[:4]):
+        fa, en = ep_label(ep)
+        rows.append(
+            f'<li><button class="ep-row" type="button" aria-pressed="{str(i == 0).lower()}" data-src="assets/{ep["audio"]}" '
+            f'data-length="{e(ep.get("length", ""))}" data-fa="{e(fa)} · {e(ep["title_fa"])}" data-en="{e(en)} · {e(ep["title_en"])}">'
+            f'<span class="ep-num" aria-hidden="true">{ep_num(ep)}</span>'
+            f'<span class="ep-text"><strong>{bi(ep["title_fa"], ep["title_en"])}</strong><small class="post-meta">{ep_meta(ep)}</small></span>'
+            f'<span class="ep-state">{PLAY_ICONS}</span></button></li>')
+    fa, en = ep_label(latest)
+    src = f'assets/{latest["audio"]}'
+    return f'''<!--podcast--><section class="pod-section" id="podcast"><div class="wrap podcast-grid">
+<div class="record-set" aria-hidden="true"><div class="vinyl"><i></i></div><div class="record-sleeve"><div class="sleeve-inner"><b>DEL ASA</b><div class="record-rings"><i></i></div><span>صدای دل‌آسا</span><small>THE VOICE OF DEL ASA</small></div></div></div>
+<div class="pod-copy"><p class="kicker">{bi('بیرون از اتاق درمان', 'Beyond the therapy room')}</p><h2>{bi('صدای دل‌آسا', 'The voice of Del Asa')}</h2>
+<p class="body-copy">{bi('گفت‌وگوهایی دربارهٔ احساسات، رابطه‌ها، مهاجرت و بازگشت به خود.', 'Conversations about feelings, relationships, migration and finding your way back to yourself.')}</p>
+<div class="episode-info"><svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg><span id="now-playing" aria-live="polite">{bi(f'{fa} · {latest["title_fa"]}', f'{en} · {latest["title_en"]}')}</span></div>
+<audio id="episode" controls preload="metadata" src="{src}"></audio>
+<div id="player" class="player" hidden><button class="play-pause" aria-label="پخش {e(fa)}" data-label-fa="پخش {e(fa)}" data-label-en="Play {e(en)}">{PLAY_ICONS}</button>
+<div class="wave-track"><div class="wave-ink" aria-hidden="true"></div><i class="playhead" aria-hidden="true"></i><input id="seek" dir="ltr" type="range" min="0" max="100" step="0.1" value="0" aria-label="موقعیت پخش" data-label-fa="موقعیت پخش" data-label-en="Playback position">
+</div><div class="player-time" dir="ltr"><output id="elapsed">0:00</output><span aria-hidden="true"> / </span><span id="duration">{e(latest.get('length', ''))}</span></div></div><p id="audio-message" hidden>{bi('امکان پخش در این مرورگر وجود ندارد.', 'Playback is unavailable in this browser.')} <a href="{src}">{bi('باز کردن فایل صوتی', 'Open the audio file')}</a></p>
+<div class="episodes"><div class="episodes-head"><h3>{bi('قسمت‌ها', 'Episodes')}</h3><a class="text-button" href="podcast/index.html">{bi('همهٔ قسمت‌ها', 'All episodes')}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<ol class="episode-list" role="list">{"".join(rows)}</ol></div>
+</div></div></section><!--/podcast-->'''
+
+
 # ---------- build ----------
 for i, m in enumerate(MINDS):
     write(f'minds/{m["key"]}.html', mind_page(i, m))
@@ -298,8 +380,15 @@ for p in posts:
     write(f'blog/{p["slug"]}.html', article_page(p, posts))
 write('blog/index.html', blog_index(posts))
 
+episodes = [read_doc(p) for p in sorted((TOOLS / 'content' / 'podcast').glob('*.md'))]
+episodes.sort(key=lambda ep: int(ep['number']), reverse=True)
+write('podcast/index.html', podcast_page(episodes))
+
+if '<!--podcast-->' not in home:
+    home = re.sub(r'<section class="pod-section".*?</section>', r'<!--podcast-->\g<0><!--/podcast-->', home, count=1, flags=re.S)
+home = re.sub(r'<!--podcast-->.*?<!--/podcast-->', lambda _: home_podcast(episodes), home, count=1, flags=re.S)
 home = re.sub(r'<ul class="mind-grid" role="list">.*?</ul>', lambda _: mind_cards(), home, count=1, flags=re.S)
 home = re.sub(r'<!--blog-teaser-->.*?<!--/blog-teaser-->', lambda _: home_teaser(posts), home, count=1, flags=re.S)
 home = re.sub(r'site\.(css|js)\?v=\d+', rf'site.\1?v={VERSION}', home)
 home_path.write_text(home, encoding='utf-8')
-print(f'built {len(MINDS)} psychologist pages, sara.html, {len(posts)} articles + blog index')
+print(f'built {len(MINDS)} psychologist pages, sara.html, {len(posts)} articles + blog index, {len(episodes)} podcast episodes')

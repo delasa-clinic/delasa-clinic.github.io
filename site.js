@@ -73,42 +73,60 @@ const player = $('#player');
 const playButton = $('.play-pause');
 const seek = $('#seek');
 const elapsed = $('#elapsed');
+const episodeRows = $$('.ep-row');
+let currentEpisode = episodeRows[0];
 function playerLabel() {
+  const title = currentEpisode ? currentEpisode.dataset[root.lang] : '';
   const words = audio.paused
-    ? { fa: 'پخش قسمت اول', en: 'Play episode one' }
-    : { fa: 'مکث پادکست', en: 'Pause episode' };
+    ? { fa: 'پخش ' + title, en: 'Play ' + title }
+    : { fa: 'مکث ' + title, en: 'Pause ' + title };
   playButton.setAttribute('aria-label', words[root.lang]);
   player.classList.toggle('playing', !audio.paused);
   $('.record-set').classList.toggle('spinning', !audio.paused);
+  episodeRows.forEach(row => row.classList.toggle('playing', row === currentEpisode && !audio.paused));
 }
 function formatTime(seconds) {
   return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
 }
 function updatePosition() {
   const total = audio.duration;
+  const known = Number.isFinite(total) && total > 0;
   elapsed.textContent = formatTime(audio.currentTime);
-  seek.value = total > 0 ? (audio.currentTime / total) * 100 : 0;
-  $('#duration').textContent = Number.isFinite(total) ? formatTime(total) : '–:––';
+  seek.value = known ? (audio.currentTime / total) * 100 : 0;
+  $('#duration').textContent = known ? formatTime(total) : (currentEpisode?.dataset.length || '–:––');
   $('.wave-track').style.setProperty('--played', seek.value + '%');
-  seek.setAttribute('aria-valuetext', [formatTime(audio.currentTime), Number.isFinite(total) ? formatTime(total) : ''].filter(Boolean).join(' / '));
+  seek.setAttribute('aria-valuetext', [formatTime(audio.currentTime), known ? formatTime(total) : ''].filter(Boolean).join(' / '));
 }
-playButton.addEventListener('click', async () => {
-  if (audio.paused) {
-    try {
-      await audio.play();
-      $('#audio-message').hidden = true;
-    } catch {
-      $('#audio-message').hidden = false;
-    }
-  } else {
-    audio.pause();
+async function play() {
+  try {
+    await audio.play();
+    $('#audio-message').hidden = true;
+  } catch {
+    $('#audio-message').hidden = false;
   }
-});
+}
+playButton.addEventListener('click', () => { if (audio.paused) play(); else audio.pause(); });
 ['play', 'pause', 'ended'].forEach(event => audio.addEventListener(event, playerLabel));
-['timeupdate', 'loadedmetadata', 'ended'].forEach(event => audio.addEventListener(event, updatePosition));
+['timeupdate', 'loadedmetadata', 'ended', 'emptied'].forEach(event => audio.addEventListener(event, updatePosition));
 seek.addEventListener('input', () => {
   if (Number.isFinite(audio.duration)) audio.currentTime = audio.duration * Number(seek.value) / 100;
 });
+function showEpisodeTitle() {
+  if (!currentEpisode) return;
+  const [fa, en] = $$('#now-playing > span');
+  fa.textContent = currentEpisode.dataset.fa;
+  en.textContent = currentEpisode.dataset.en;
+}
+episodeRows.forEach(row => row.addEventListener('click', () => {
+  if (row === currentEpisode) { if (audio.paused) play(); else audio.pause(); return; }
+  currentEpisode = row;
+  episodeRows.forEach(other => other.setAttribute('aria-pressed', String(other === row)));
+  audio.src = row.dataset.src;
+  $('#audio-message a').href = row.dataset.src;
+  showEpisodeTitle();
+  updatePosition();
+  play();
+}));
 audio.hidden = true;
 player.hidden = false;
 
@@ -158,7 +176,8 @@ function selectMode(mode) {
   }
 }
 $$('[data-mode]').forEach(button => button.addEventListener('click', () => selectMode(button.dataset.mode)));
-$('.fact.online').addEventListener('click', () => selectMode('online'));
+$('.fact.abroad').addEventListener('click', () => selectMode('abroad'));
+if (location.hash === '#abroad') selectMode('abroad');
 $('.fact.in-person').addEventListener('click', () => selectMode('in-person'));
 const openHeart = $('#open-heart');
 function showReducedFee() { openHeart.open = true; }
