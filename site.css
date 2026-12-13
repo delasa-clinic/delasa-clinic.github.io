@@ -417,3 +417,21 @@ body:has(dialog[open]){overflow:hidden}
 }
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Psychologists on our walls */
+.minds{padding-block:clamp(4.3rem,7vw,7rem);border-block-end:1px solid var(--rule)}
+.minds-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,7vw,7rem);align-items:end;margin-block-end:clamp(2.4rem,4.5vw,4rem)}
+.minds-head .body-copy{padding-block-end:18px}
+.mind-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.6rem,3vw,3rem) clamp(1.1rem,2.4vw,2.4rem)}
+.mind figure{text-align:center}
+.mind-frame{background:#2c2a25;padding:6px;box-shadow:0 14px 28px -18px #24302880,0 2px 4px #24302824;transition:transform .25s,box-shadow .25s}
+.mind-frame img{width:100%;height:auto;aspect-ratio:454/582;object-fit:cover;border:clamp(8px,1.1vw,14px) solid #f8efd9;filter:saturate(.85)}
+.mind:hover .mind-frame{transform:translateY(-3px);box-shadow:0 20px 32px -18px #24302899,0 2px 4px #24302824}
+.mind figcaption{margin-block-start:16px;line-height:1.4}
+.mind strong{display:block;font-family:var(--display);font-weight:500;font-size:1.45rem;color:var(--ink)}
+html[lang=en] .mind strong{font-weight:400;font-size:1.55rem;letter-spacing:-.01em}
+.mind small{display:inline-block;margin-block-start:6px;padding-block-start:6px;border-block-start:1px solid var(--cedar);color:var(--muted);font-size:.9rem}
+
+@media(max-width:780px){.minds-head{grid-template-columns:1fr;gap:4px}.minds-head .body-copy{padding:0}}
+@media(max-width:550px){.minds{padding-block:48px}.mind-grid{grid-template-columns:repeat(2,1fr);gap:26px 16px}.mind-frame{padding:4px}.mind strong{font-size:1.2rem}html[lang=en] .mind strong{font-size:1.3rem}.mind small{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){.mind:hover .mind-frame{transform:none}}
